@@ -1,7 +1,17 @@
 import { config, collection, fields, singleton } from '@keystatic/core'
 
+// Modo GitHub: el panel guarda los cambios como commits en el repositorio.
+// Se activa solo cuando Keystatic ya tiene sus variables (KEYSTATIC_SECRET,
+// que se crea al configurar la GitHub App) o con KEYSTATIC_STORAGE=github en
+// tu computador. Si no, queda en modo local (archivos), como hasta ahora, y el
+// sitio sigue desplegando sin problemas.
+const usarGithub =
+  Boolean(process.env.KEYSTATIC_SECRET) || process.env.KEYSTATIC_STORAGE === 'github'
+
 export default config({
-  storage: { kind: 'local' },
+  storage: usarGithub
+    ? { kind: 'github', repo: 'clattox/nahuelpizzas' }
+    : { kind: 'local' },
 
   singletons: {
     configuracion: singleton({
