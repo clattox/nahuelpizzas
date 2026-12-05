@@ -1,0 +1,5 @@
+nombre: "Cerveza nacional o importada"
+categoria: "cervezas"
+precio: 2500
+detalle: "Consultar stock"
+activo: true

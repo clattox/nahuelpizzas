@@ -1,0 +1,5 @@
+nombre: "Cervezas artesanales"
+categoria: "cervezas"
+precio: 3000
+detalle: "Consultar stock"
+activo: true

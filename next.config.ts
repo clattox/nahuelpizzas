@@ -1,6 +1,5 @@
-import { withKeyStatic } from '@keystatic/next/api'
-import type { NextConfig } from 'next'
+import type { NextConfig } from "next";
 
-const nextConfig: NextConfig = {}
+const nextConfig: NextConfig = {};
 
-export default withKeyStatic(nextConfig)
+export default nextConfig;
