@@ -3,7 +3,24 @@ import path from "node:path";
 import Image from "next/image";
 import { AgregarFila, AgregarPizza, AgregarSushi, CarritoProvider, type Tamano } from "@/components/Carrito";
 import CartaNav from "@/components/CartaNav";
+import {
+  FilaPie,
+  IcAjustes,
+  IcBilletes,
+  IcCarta,
+  IcEscudo,
+  IcGalleta,
+  IcInstagram,
+  IcPin,
+  IcReloj,
+  IcSobre,
+  IcTarjeta,
+  IcTelefono,
+  IcWhatsApp,
+} from "@/components/IconosPie";
+import MapaGoogle from "@/components/MapaGoogle";
 import Navbar from "@/components/Navbar";
+import PreferenciasCookies from "@/components/PreferenciasCookies";
 import Reveal from "@/components/Reveal";
 import SelectorCarta from "@/components/SelectorCarta";
 import { getCarta, type Item } from "@/lib/carta";
@@ -361,6 +378,8 @@ export default async function Home() {
   const tel = config?.telefono?.replace(/\s+/g, "") ?? "";
   const digitos = tel.replace(/\D/g, "");
   const instagram = config?.instagram?.replace(/^@/, "") ?? "";
+  // El horario es un solo texto en Keystatic; se separa por «·» o por saltos de línea para mostrarlo ordenado.
+  const horarioLineas = (config?.horario ?? "").split(/\s*(?:·|\n)\s*/).map((l) => l.trim()).filter(Boolean);
 
   // Enlace de WhatsApp con mensaje inicial. Sin número, no se muestra ninguno.
   const whatsapp = (mensaje: string) =>
@@ -988,8 +1007,12 @@ export default async function Home() {
                   </svg>
                   <span>{config.direccion}</span>
                 </p>
-                {config.horario ? (
-                  <p className="mt-3 whitespace-pre-line text-base text-humo">{config.horario}</p>
+                {horarioLineas.length > 0 ? (
+                  <div className="mt-3 text-base text-humo">
+                    {horarioLineas.map((l) => (
+                      <p key={l}>{l}</p>
+                    ))}
+                  </div>
                 ) : null}
               </address>
               <a
@@ -1003,12 +1026,10 @@ export default async function Home() {
             </Reveal>
             <Reveal>
               <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/10 sm:aspect-[16/10]">
-                <iframe
-                  title={`Mapa: ${config.direccion}`}
+                <MapaGoogle
+                  titulo={`Mapa: ${config.direccion}`}
                   src={`https://www.google.com/maps?q=${encodeURIComponent(`${config.direccion}, Chile`)}&output=embed`}
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  className="absolute inset-0 size-full border-0"
+                  enlace={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${config.direccion}, Chile`)}`}
                 />
               </div>
             </Reveal>
@@ -1059,71 +1080,95 @@ export default async function Home() {
             </p>
           </div>
 
-          <address className="space-y-0 text-sm text-calido/85 not-italic">
+          <address className="text-sm text-calido/85 not-italic">
             <p className="pb-2 text-xs font-bold tracking-[0.25em] text-tomate-claro uppercase">Contacto</p>
-            {config?.direccion ? <p>{config.direccion}</p> : <p>Cañete, Chile</p>}
-            {config?.horario ? <p className="whitespace-pre-line">{config.horario}</p> : null}
+            <FilaPie icono={<IcPin />}>{config?.direccion ? config.direccion : "Cañete, Chile"}</FilaPie>
+            {horarioLineas.length > 0 ? (
+              <FilaPie icono={<IcReloj />}>
+                {horarioLineas.map((l) => (
+                  <p key={l}>{l}</p>
+                ))}
+              </FilaPie>
+            ) : null}
             {tel ? (
-              <p>
-                <a className="inline-block py-2 underline-offset-4 hover:underline" href={`tel:${tel}`}>
+              <FilaPie icono={<IcTelefono />}>
+                <a className="underline-offset-4 hover:underline" href={`tel:${tel}`}>
                   {formatearTelefono(config?.telefono ?? tel)}
                 </a>
-              </p>
+              </FilaPie>
             ) : null}
             {config?.email ? (
-              <p>
-                <a className="inline-block py-2 underline-offset-4 hover:underline" href={`mailto:${config.email}`}>
+              <FilaPie icono={<IcSobre />}>
+                <a className="break-all underline-offset-4 hover:underline" href={`mailto:${config.email}`}>
                   {config.email}
                 </a>
-              </p>
+              </FilaPie>
             ) : null}
-            <p className="pt-5 pb-2 text-xs font-bold tracking-[0.25em] text-tomate-claro uppercase">Medios de pago</p>
-            <p>Débito o crédito.</p>
-            <p>Efectivo y transferencia: 10% de descuento.</p>
+
+            <p className="pt-6 pb-2 text-xs font-bold tracking-[0.25em] text-tomate-claro uppercase">Medios de pago</p>
+            <FilaPie icono={<IcTarjeta />}>Débito o crédito.</FilaPie>
+            <FilaPie icono={<IcBilletes />}>Efectivo y transferencia: 10% de descuento.</FilaPie>
           </address>
 
-          <ul className="text-sm text-calido/85">
-            <li className="pb-2 text-xs font-bold tracking-[0.25em] text-tomate-claro uppercase">Enlaces</li>
-            <li>
-              <a className="inline-block py-2 underline-offset-4 hover:underline" href="#carta">
+          <nav aria-label="Enlaces del sitio" className="text-sm text-calido/85">
+            <p className="pb-2 text-xs font-bold tracking-[0.25em] text-tomate-claro uppercase">Enlaces</p>
+            <FilaPie icono={<IcCarta />}>
+              <a className="underline-offset-4 hover:underline" href="#carta">
                 Ver la carta
               </a>
-            </li>
+            </FilaPie>
             {waPedido ? (
-              <li>
+              <FilaPie icono={<IcWhatsApp />}>
                 <a
-                  className="inline-block py-2 underline-offset-4 hover:underline"
+                  className="underline-offset-4 hover:underline"
                   href={waPedido}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   WhatsApp
                 </a>
-              </li>
+              </FilaPie>
             ) : null}
             {instagram ? (
-              <li>
+              <FilaPie icono={<IcInstagram />}>
                 <a
-                  className="inline-block py-2 underline-offset-4 hover:underline"
+                  className="underline-offset-4 hover:underline"
                   href={`https://instagram.com/${instagram}`}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   Instagram @{instagram}
                 </a>
-              </li>
+              </FilaPie>
             ) : null}
-            <li>
-              <a className="inline-block py-2 underline-offset-4 hover:underline" href="/privacidad">
+            <FilaPie icono={<IcEscudo />}>
+              <a className="underline-offset-4 hover:underline" href="/privacidad">
                 Política de privacidad
               </a>
-            </li>
-            <li>
-              <a className="inline-block py-2 underline-offset-4 hover:underline" href="/cookies">
+            </FilaPie>
+            <FilaPie icono={<IcGalleta />}>
+              <a className="underline-offset-4 hover:underline" href="/cookies">
                 Política de cookies
               </a>
-            </li>
-          </ul>
+            </FilaPie>
+            <FilaPie icono={<IcAjustes />}>
+              <PreferenciasCookies className="text-left underline-offset-4 hover:underline" />
+            </FilaPie>
+          </nav>
+        </div>
+        <div className="mx-auto mt-10 flex max-w-6xl flex-col gap-2 border-t border-white/10 pt-6 text-xs text-humo sm:flex-row sm:items-center sm:justify-between">
+          <p>© Nahuel Pizzas · Cañete, Chile</p>
+          <p>
+            Sitio web por{" "}
+            <a
+              href="https://claunet.cl"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block py-1 font-semibold underline underline-offset-4 transition hover:text-calido"
+            >
+              ClauNet
+            </a>
+          </p>
         </div>
       </footer>
 

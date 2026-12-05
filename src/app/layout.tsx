@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Anton, Inter, Playfair_Display } from "next/font/google";
 import localFont from "next/font/local";
+import BannerCookies from "@/components/BannerCookies";
 import "./globals.css";
 
 const sans = Inter({
@@ -55,6 +56,7 @@ export default function RootLayout({
           <style>{`.reveal{opacity:1!important;transform:none!important}`}</style>
         </noscript>
         {children}
+        <BannerCookies />
       </body>
     </html>
   );

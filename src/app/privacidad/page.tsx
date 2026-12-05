@@ -66,9 +66,10 @@ export default async function Privacidad() {
             sus propias condiciones y su política de privacidad.
           </li>
           <li>
-            <strong>Google Maps:</strong> el sitio muestra un mapa incrustado con la ubicación del local. Al
-            cargarlo, Google puede recibir datos técnicos de tu visita, como tu dirección IP, y puede usar
-            cookies. Mira la <a href="/cookies">política de cookies</a>.
+            <strong>Google Maps:</strong> el sitio puede mostrar un mapa incrustado con la ubicación del
+            local, pero solo lo carga si aceptas las cookies. En ese caso, Google puede recibir datos técnicos de
+            tu visita, como tu dirección IP, y puede usar cookies. Mira la{" "}
+            <a href="/cookies">política de cookies</a>.
           </li>
           <li>
             <strong>Instagram:</strong> el sitio solo incluye un enlace. Si lo abres, pasas a ese servicio y a sus
