@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { AgregarFila, AgregarPizza, CarritoProvider, type Tamano } from "@/components/Carrito";
 import CartaNav from "@/components/CartaNav";
 import Navbar from "@/components/Navbar";
 import Reveal from "@/components/Reveal";
@@ -123,7 +124,19 @@ function TablaTamanos({
 // Tarjeta de pizza. Si el producto tiene `foto` (se carga desde Keystatic) se muestra esa fotografía en 16:9;
 // mientras no exista una foto oficial se muestra un fondo crema con un detalle gráfico discreto,
 // sin usar imágenes genéricas ni repetir el logotipo.
-function PizzaCard({ item, n, whatsapp }: { item: Item; n: number; whatsapp: (m: string) => string }) {
+function PizzaCard({
+  item,
+  n,
+  grupo,
+  tamanos,
+  whatsapp,
+}: {
+  item: Item;
+  n: number;
+  grupo: string;
+  tamanos: Tamano[];
+  whatsapp: (m: string) => string;
+}) {
   return (
     <li>
       <Reveal delay={(n % 3) * 80} className="h-full">
@@ -161,12 +174,13 @@ function PizzaCard({ item, n, whatsapp }: { item: Item; n: number; whatsapp: (m:
           <div className="flex flex-1 flex-col p-5">
             <h4 className="font-display text-xl font-bold text-noche">{item.nombre}</h4>
             <p className="mt-2 flex-1 text-[15px] leading-relaxed text-tinta">{item.ingredientes}</p>
+            <AgregarPizza id={`${grupo}-${item.slug}`} nombre={item.nombre} tamanos={tamanos} />
             {whatsapp("") ? (
               <a
                 href={whatsapp(`Hola, quiero consultar por la pizza ${item.nombre}.`)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-tomate-txt/40 px-4 text-sm font-semibold text-tomate-txt transition hover:border-tomate-txt hover:bg-tomate-txt/5"
+                className="mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold text-tomate-txt transition hover:bg-tomate-txt/5"
               >
                 <IconoWhatsApp className="size-5 text-[#128a43]" />
                 Consultar por WhatsApp
@@ -182,21 +196,25 @@ function PizzaCard({ item, n, whatsapp }: { item: Item; n: number; whatsapp: (m:
 
 function ListaPizzas({
   items,
+  grupo,
+  tamanos,
   whatsapp,
 }: {
   items: Item[];
+  grupo: string;
+  tamanos: Tamano[];
   whatsapp: (m: string) => string;
 }) {
   return (
     <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((p, i) => (
-        <PizzaCard key={p.slug} item={p} n={i} whatsapp={whatsapp} />
+        <PizzaCard key={p.slug} item={p} n={i} grupo={grupo} tamanos={tamanos} whatsapp={whatsapp} />
       ))}
     </ul>
   );
 }
 
-function Fila({ item }: { item: Item }) {
+function Fila({ item, grupo }: { item: Item; grupo: string }) {
   return (
     <li className="flex items-baseline gap-3 py-2.5">
       <span className="min-w-0">
@@ -205,6 +223,7 @@ function Fila({ item }: { item: Item }) {
       </span>
       <span aria-hidden className="mb-1 min-w-4 flex-1 border-b border-dotted border-noche/25" />
       <span className="font-bold text-tomate-txt tabular-nums">{clp.format(item.precio)}</span>
+      <AgregarFila id={`${grupo}-${item.slug}`} nombre={item.nombre} detalle={item.detalle} precio={item.precio} />
     </li>
   );
 }
@@ -263,6 +282,22 @@ export default async function Home() {
       : "";
   const waPedido = whatsapp("Hola, quiero hacer un pedido en Nahuel Pizzas.");
 
+  // Tamaños y precios de lista (sin promoción 2x) con los que se arma el pedido.
+  const tamanosClasicas: Tamano[] = precios
+    ? [
+        { etiqueta: "Normal", precio: precios.clasicas_normal ?? 0 },
+        { etiqueta: "Familiar", precio: precios.clasicas_familiar ?? 0 },
+        { etiqueta: "XL", precio: precios.clasicas_xl ?? 0 },
+      ]
+    : [];
+  const tamanosPremium: Tamano[] = precios
+    ? [
+        { etiqueta: "Normal", precio: precios.premium_normal ?? 0 },
+        { etiqueta: "Familiar", precio: precios.premium_familiar ?? 0 },
+        { etiqueta: "XL", precio: precios.premium_xl ?? 0 },
+      ]
+    : [];
+
   const categoriasBebida = CATEGORIAS_BEBIDAS.map((c) => ({
     ...c,
     items: bebidas.filter((b) => b.categoria === c.valor),
@@ -276,7 +311,7 @@ export default async function Home() {
   ].filter((p) => p.visible);
 
   return (
-    <>
+    <CarritoProvider telefono={digitos}>
       <Navbar />
 
       <main>
@@ -477,7 +512,7 @@ export default async function Home() {
                       />
                     </Reveal>
                   )}
-                  <ListaPizzas items={clasicas} whatsapp={whatsapp} />
+                  <ListaPizzas items={clasicas} grupo="clasicas" tamanos={tamanosClasicas} whatsapp={whatsapp} />
                 </div>
               )}
 
@@ -498,7 +533,7 @@ export default async function Home() {
                       />
                     </Reveal>
                   )}
-                  <ListaPizzas items={premium} whatsapp={whatsapp} />
+                  <ListaPizzas items={premium} grupo="premium" tamanos={tamanosPremium} whatsapp={whatsapp} />
                 </div>
               )}
 
@@ -521,14 +556,14 @@ export default async function Home() {
               {completos.length > 0 && (
                 <Tarjeta id="completos" titulo="Completos">
                   {completos.map((i) => (
-                    <Fila key={i.slug} item={i} />
+                    <Fila key={i.slug} item={i} grupo="completos" />
                   ))}
                 </Tarjeta>
               )}
               {papas.length > 0 && (
                 <Tarjeta id="papas" titulo="Papas Fritas">
                   {papas.map((i) => (
-                    <Fila key={i.slug} item={i} />
+                    <Fila key={i.slug} item={i} grupo="papas" />
                   ))}
                 </Tarjeta>
               )}
@@ -560,7 +595,7 @@ export default async function Home() {
                         <h4 className="font-display text-xl font-bold">{c.titulo}</h4>
                         <ul className="mt-2 divide-y divide-noche/10">
                           {c.items.map((i) => (
-                            <Fila key={i.slug} item={i} />
+                            <Fila key={i.slug} item={i} grupo="bebidas" />
                           ))}
                         </ul>
                       </div>
@@ -768,6 +803,6 @@ export default async function Home() {
           <IconoWhatsApp className="size-7" />
         </a>
       ) : null}
-    </>
+    </CarritoProvider>
   );
 }
