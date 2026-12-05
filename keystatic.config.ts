@@ -12,7 +12,7 @@ export default config({
         direccion: fields.text({ label: 'Dirección', defaultValue: 'Uribe #152, Cañete' }),
         instagram: fields.text({ label: 'Instagram', defaultValue: 'nahuel_pizzas' }),
         email: fields.text({ label: 'Email', defaultValue: 'nahuelpizzas@gmail.com' }),
-        horario: fields.text({ label: 'Horario', defaultValue: 'Lun-Dom 12:00 - 23:00' }),
+        horario: fields.text({ label: 'Horario' }),
       },
     }),
 
