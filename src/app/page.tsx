@@ -228,7 +228,7 @@ export default async function Home() {
       <main>
       {/* HERO */}
       <section id="inicio" className="relative bg-noche">
-        <div className="mx-auto max-w-6xl px-5 pt-14 pb-10 text-center sm:pt-20 sm:pb-14 lg:pt-24">
+        <div className="relative z-10 mx-auto max-w-6xl px-5 pt-14 pb-10 text-center sm:pt-20 sm:pb-14 lg:pt-24">
           <p
             className="animate-fade-up text-xs font-bold tracking-[0.35em] text-tomate-claro uppercase"
             style={{ animationDelay: "0.05s" }}
@@ -283,17 +283,23 @@ export default async function Home() {
           </div>
         </div>
 
-        {/* La foto del hero es un panorama de 1672×348: se muestra a todo el ancho sin ampliarla */}
-        <div className="relative h-56 w-full sm:h-72 lg:h-[26rem]">
+        {/* Panorama de 1672×348: desde tablet se ve completo, sin recortes. Su parte superior,
+            oscura, se difumina hacia el fondo y queda detrás del lema. */}
+        <div
+          className="relative -mt-14 h-72 w-full sm:-mt-20 sm:h-auto sm:aspect-[1672/348]"
+          style={{
+            maskImage: "linear-gradient(to bottom, transparent 0%, black 42%)",
+            WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, black 42%)",
+          }}
+        >
           <Image
             src={`${IMG}/01-hero-pizza.jpg`}
             alt="Porción de pizza a la piedra levantada con queso mozzarella derretido frente al horno"
             fill
             priority
             sizes="100vw"
-            className="object-cover object-[68%_40%]"
+            className="object-cover object-[68%_40%] sm:object-center"
           />
-          <div aria-hidden className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-noche to-transparent" />
         </div>
       </section>
 
