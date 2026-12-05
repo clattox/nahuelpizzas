@@ -3,6 +3,7 @@ import path from "node:path";
 import Image from "next/image";
 import { AgregarFila, AgregarPizza, AgregarSushi, CarritoProvider, type Tamano } from "@/components/Carrito";
 import CartaNav from "@/components/CartaNav";
+import EstadoLocal from "@/components/EstadoLocal";
 import {
   FilaPie,
   IcBilletes,
@@ -22,6 +23,7 @@ import Navbar from "@/components/Navbar";
 import Reveal from "@/components/Reveal";
 import SelectorCarta from "@/components/SelectorCarta";
 import { getCarta, type Item } from "@/lib/carta";
+import { leerHorario } from "@/lib/horario";
 
 const clp = new Intl.NumberFormat("es-CL", {
   style: "currency",
@@ -378,6 +380,7 @@ export default async function Home() {
   const instagram = config?.instagram?.replace(/^@/, "") ?? "";
   // El horario es un solo texto en Keystatic; se separa por «·» o por saltos de línea para mostrarlo ordenado.
   const horarioLineas = (config?.horario ?? "").split(/\s*(?:·|\n)\s*/).map((l) => l.trim()).filter(Boolean);
+  const tramosHorario = leerHorario(horarioLineas);
 
   // Enlace de WhatsApp con mensaje inicial. Sin número, no se muestra ninguno.
   const whatsapp = (mensaje: string) =>
@@ -512,8 +515,13 @@ export default async function Home() {
           >
             Pizzas cañetinas, con masa casera, productos locales y hechas con amor.
           </p>
+          {tramosHorario ? (
+            <div className="animate-fade-up" style={{ animationDelay: "1.1s" }}>
+              <EstadoLocal tramos={tramosHorario} />
+            </div>
+          ) : null}
           <div
-            className="animate-fade-up mt-8 flex flex-wrap items-center justify-center gap-3"
+            className="animate-fade-up mt-6 flex flex-wrap items-center justify-center gap-3"
             style={{ animationDelay: "1.15s" }}
           >
             <a
