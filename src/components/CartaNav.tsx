@@ -15,7 +15,7 @@ export default function CartaNav({ enlaces }: { enlaces: Enlace[] }) {
   const activoRef = useRef("");
 
   useEffect(() => {
-    const LINEA = 170; // navbar (64) + menú de categorías (~48) + margen
+    const LINEA = 190; // navbar (64) + menú de categorías (~48) + margen
     let raf = 0;
     const calcular = () => {
       raf = 0;
@@ -65,7 +65,7 @@ export default function CartaNav({ enlaces }: { enlaces: Enlace[] }) {
   return (
     <nav
       aria-label="Categorías de la carta"
-      className="sticky top-16 z-30 border-b border-noche/10 bg-crema/90 backdrop-blur-lg"
+      className="sticky top-[6.1rem] z-30 lg:top-16 border-b border-noche/10 bg-crema/90 backdrop-blur-lg"
     >
       <ul
         ref={lista}

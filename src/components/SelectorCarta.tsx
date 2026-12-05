@@ -63,7 +63,7 @@ export default function SelectorCarta({ hayPizzas, haySushi }: { hayPizzas: bool
   return (
     <div aria-label="Elige una carta" className="selector-carta relative flex flex-col bg-noche md:h-[34rem] md:flex-row lg:h-[38rem]">
       <Mitad
-        href="#carta"
+        href="#pizzas"
         foto={`${IMG}/09-hero-pizza-queso.jpg`}
         posicion="60% center"
         eyebrow="Carta 01"
