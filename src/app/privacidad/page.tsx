@@ -67,7 +67,7 @@ export default async function Privacidad() {
           </li>
           <li>
             <strong>Google Maps:</strong> el sitio puede mostrar un mapa incrustado con la ubicación del
-            local, pero solo lo carga si aceptas las cookies. En ese caso, Google puede recibir datos técnicos de
+            local, pero solo lo carga cuando tú lo pides con un botón. En ese caso, Google puede recibir datos técnicos de
             tu visita, como tu dirección IP, y puede usar cookies. Mira la{" "}
             <a href="/cookies">política de cookies</a>.
           </li>

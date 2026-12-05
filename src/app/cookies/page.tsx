@@ -33,30 +33,23 @@ export default async function Cookies() {
             no pierdas el pedido si recargas la página. Se queda solo en tu dispositivo, caduca a las 12 horas y
             se borra cuando vacías el carrito. No incluye tu nombre ni tu dirección.
           </li>
-          <li>
-            <strong>Almacenamiento local, para tu elección sobre cookies:</strong> cuando aceptas o rechazas en el
-            aviso, el sitio guarda esa decisión y la fecha, bajo el nombre{" "}
-            <code className="rounded bg-white/10 px-1.5 py-0.5 text-sm">nahuel-cookies-v1</code>, para no volver a
-            preguntarte durante unos seis meses.
-          </li>
         </ul>
       </Seccion>
 
       <Seccion titulo="3. Servicios de terceros">
         <p>
-          El sitio puede mostrar un mapa de Google Maps en la sección «Ven a visitarnos». <strong>Ese mapa solo se
-          carga si aceptas las cookies</strong> en el aviso. Si rechazas, verás en su lugar un recuadro con un
-          enlace para abrir la ubicación en Google Maps. Si lo aceptas, Google puede guardar sus propias cookies o
-          recibir datos técnicos de tu visita, según su política. No controlamos esas cookies.
+          En la sección «Ven a visitarnos» puedes ver un mapa de Google Maps. <strong>Ese mapa no se carga solo:
+          únicamente aparece cuando pulsas «Ver el mapa aquí»</strong>. Si no lo pulsas, Google no recibe datos de tu
+          visita; también puedes abrir la ubicación directamente en Google Maps con el otro botón. Si cargas el
+          mapa, Google puede guardar sus propias cookies o recibir datos técnicos de tu visita, según su política. No
+          controlamos esas cookies.
         </p>
       </Seccion>
 
       <Seccion titulo="4. Cómo controlarlas">
         <p>
-          Puedes cambiar tu elección en cualquier momento con el enlace «Preferencias de cookies» del pie de la
-          página principal. También puedes borrar o bloquear las cookies y el almacenamiento local desde la
-          configuración de tu navegador. Si lo haces, el sitio sigue funcionando; lo único que pierdes es el
-          carrito guardado.
+          Puedes borrar o bloquear las cookies y el almacenamiento local desde la configuración de tu navegador. Si
+          lo haces, el sitio sigue funcionando; lo único que pierdes es el carrito guardado.
         </p>
       </Seccion>
 

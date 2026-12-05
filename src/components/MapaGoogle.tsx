@@ -1,17 +1,16 @@
 "use client";
 
-import { guardarEleccion, useEleccionCookies } from "@/lib/consentimiento";
+import { useState } from "react";
 
-/* El mapa de Google solo se carga si la persona aceptó las cookies. */
+/* El mapa de Google solo se carga cuando la persona lo pide: así Google no recibe datos de la visita antes. */
 export default function MapaGoogle({ src, titulo, enlace }: { src: string; titulo: string; enlace: string }) {
-  const eleccion = useEleccionCookies();
+  const [cargado, setCargado] = useState(false);
 
-  if (eleccion === "si") {
+  if (cargado) {
     return (
       <iframe
         title={titulo}
         src={src}
-        loading="lazy"
         referrerPolicy="no-referrer-when-downgrade"
         className="absolute inset-0 size-full border-0"
       />
@@ -22,15 +21,15 @@ export default function MapaGoogle({ src, titulo, enlace }: { src: string; titul
     <div className="absolute inset-0 grid place-items-center bg-white/5 p-5 text-center">
       <div className="max-w-md">
         <p className="text-sm leading-relaxed text-calido/85">
-          Para ver el mapa aquí, acepta las cookies de Google Maps. También puedes abrirlo directamente en Google.
+          El mapa lo entrega Google, que puede usar cookies. Solo se carga si lo pides.
         </p>
         <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
           <button
             type="button"
-            onClick={() => guardarEleccion("si")}
-            className="inline-flex min-h-11 items-center justify-center rounded-full bg-tomate-btn px-5 whitespace-nowrap py-2.5 text-sm font-bold text-calido transition hover:bg-tomate-osc"
+            onClick={() => setCargado(true)}
+            className="inline-flex min-h-11 items-center justify-center rounded-full bg-tomate-btn px-5 py-2.5 text-sm font-bold whitespace-nowrap text-calido transition hover:bg-tomate-osc"
           >
-            Aceptar y ver el mapa
+            Ver el mapa aquí
           </button>
           <a
             href={enlace}

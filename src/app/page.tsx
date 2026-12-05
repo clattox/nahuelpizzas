@@ -5,7 +5,6 @@ import { AgregarFila, AgregarPizza, AgregarSushi, CarritoProvider, type Tamano }
 import CartaNav from "@/components/CartaNav";
 import {
   FilaPie,
-  IcAjustes,
   IcBilletes,
   IcCarta,
   IcEscudo,
@@ -20,7 +19,6 @@ import {
 } from "@/components/IconosPie";
 import MapaGoogle from "@/components/MapaGoogle";
 import Navbar from "@/components/Navbar";
-import PreferenciasCookies from "@/components/PreferenciasCookies";
 import Reveal from "@/components/Reveal";
 import SelectorCarta from "@/components/SelectorCarta";
 import { getCarta, type Item } from "@/lib/carta";
@@ -1150,9 +1148,6 @@ export default async function Home() {
               <a className="underline-offset-4 hover:underline" href="/cookies">
                 Política de cookies
               </a>
-            </FilaPie>
-            <FilaPie icono={<IcAjustes />}>
-              <PreferenciasCookies className="text-left underline-offset-4 hover:underline" />
             </FilaPie>
           </nav>
         </div>

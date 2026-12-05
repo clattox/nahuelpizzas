@@ -86,14 +86,6 @@ export const IcGalleta = () => (
     <path d="M9 10h.01M8.5 15h.01M13 14h.01M15 17h.01" />
   </Base>
 );
-export const IcAjustes = () => (
-  <Base>
-    <path d="M4 7h10M18 7h2M4 17h2M10 17h10" />
-    <circle cx="16" cy="7" r="2" />
-    <circle cx="8" cy="17" r="2" />
-  </Base>
-);
-
 /** Fila con ícono a la izquierda y contenido a la derecha; todas comparten alineación y espaciado. */
 export function FilaPie({ icono, children }: { icono: ReactNode; children: ReactNode }) {
   return (
