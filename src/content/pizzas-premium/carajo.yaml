@@ -2,3 +2,4 @@ nombre: "Carajo"
 orden: 1
 ingredientes: "Carne, champiñones y crema."
 activo: true
+foto: "/images/productos/carajo/foto.webp"
