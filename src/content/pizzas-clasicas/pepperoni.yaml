@@ -2,3 +2,4 @@ nombre: "Pepperoni"
 orden: 3
 ingredientes: "Pepperoni americano y toques de orégano."
 activo: true
+foto: "/images/productos/pepperoni/foto.webp"
