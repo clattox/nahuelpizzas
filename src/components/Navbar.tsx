@@ -58,7 +58,7 @@ export default function Navbar({ whatsapp }: { whatsapp: string }) {
             aria-expanded={abierto}
             aria-controls="menu-movil"
             aria-label={abierto ? "Cerrar menú" : "Abrir menú"}
-            className="grid size-10 place-items-center rounded-full border border-white/15 md:hidden"
+            className="grid size-11 place-items-center rounded-full border border-white/15 md:hidden"
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="size-5" aria-hidden>
               {abierto ? (

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import CartaNav from "@/components/CartaNav";
 import Navbar from "@/components/Navbar";
 import Reveal from "@/components/Reveal";
 import { getCarta, type Item } from "@/lib/carta";
@@ -57,19 +58,21 @@ function Encabezado({
   texto,
   claro = false,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   titulo: string;
   texto?: string;
   claro?: boolean;
 }) {
   return (
     <Reveal className="mb-10 max-w-2xl">
-      <p
-        className={`text-xs font-bold tracking-[0.3em] uppercase ${claro ? "text-tomate-txt" : "text-tomate"}`}
-      >
-        {eyebrow}
-      </p>
-      <h2 className="font-display mt-2 text-4xl leading-tight font-bold text-balance sm:text-5xl">
+      {eyebrow ? (
+        <p
+          className={`text-xs font-bold tracking-[0.3em] uppercase ${claro ? "text-tomate-txt" : "text-tomate-claro"}`}
+        >
+          {eyebrow}
+        </p>
+      ) : null}
+      <h2 className="font-display text-4xl leading-tight font-bold text-balance sm:text-5xl">
         {titulo}
       </h2>
       {texto ? (
@@ -91,7 +94,7 @@ function TablaTamanos({
   return (
     <div
       className={`rounded-2xl p-5 ${
-        destacada ? "bg-tomate text-calido shadow-lg shadow-tomate/25" : "border border-noche/10 bg-calido"
+        destacada ? "bg-tomate-btn text-calido shadow-lg shadow-tomate/25" : "border border-noche/10 bg-calido"
       }`}
     >
       <p className="text-xs font-bold tracking-[0.2em] uppercase">{titulo}</p>
@@ -121,7 +124,7 @@ function PizzaCard({ item, n, whatsapp }: { item: Item; n: number; whatsapp: (m:
               href={whatsapp(`Hola, quiero consultar por la pizza ${item.nombre}.`)}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-tomate-txt underline-offset-4 hover:underline"
+              className="mt-2 -mb-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-tomate-txt underline-offset-4 hover:underline"
             >
               Consultar por WhatsApp <span aria-hidden>→</span>
             </a>
@@ -222,11 +225,12 @@ export default async function Home() {
     <>
       <Navbar whatsapp={waPedido} />
 
+      <main>
       {/* HERO */}
       <section id="inicio" className="relative bg-noche">
         <div className="mx-auto max-w-6xl px-5 pt-14 pb-10 text-center sm:pt-20 sm:pb-14 lg:pt-24">
           <p
-            className="animate-fade-up text-xs font-bold tracking-[0.35em] text-tomate uppercase"
+            className="animate-fade-up text-xs font-bold tracking-[0.35em] text-tomate-claro uppercase"
             style={{ animationDelay: "0.05s" }}
           >
             Pizzería artesanal · Cañete
@@ -249,7 +253,7 @@ export default async function Home() {
           >
             <a
               href="#carta"
-              className="rounded-full bg-tomate px-7 py-3.5 text-sm font-bold text-calido transition hover:bg-tomate-osc"
+              className="rounded-full bg-tomate-btn px-7 py-3.5 text-sm font-bold text-calido transition hover:bg-tomate-osc"
             >
               Ver nuestra carta
             </a>
@@ -298,7 +302,7 @@ export default async function Home() {
         <ul className="mx-auto grid max-w-6xl gap-px px-5 py-10 sm:grid-cols-3 sm:gap-8 sm:py-12">
           {CARACTERISTICAS.map((c) => (
             <li key={c.titulo} className="flex items-center gap-4 py-3 sm:flex-col sm:text-center">
-              <span className="grid size-14 shrink-0 place-items-center rounded-full bg-tomate/15 text-tomate">
+              <span className="shrink-0 text-tomate-claro">
                 <svg
                   viewBox="0 0 24 24"
                   fill="none"
@@ -306,7 +310,7 @@ export default async function Home() {
                   strokeWidth="1.7"
                   strokeLinejoin="round"
                   strokeLinecap="round"
-                  className="size-7"
+                  className="size-9"
                   aria-hidden
                 >
                   <path d={c.icono} />
@@ -325,10 +329,9 @@ export default async function Home() {
       <section aria-labelledby="titulo-capas" className="bg-noche">
         <div className="mx-auto max-w-5xl px-5 py-20 sm:py-24">
           <Reveal className="mb-10 text-center">
-            <p className="text-xs font-bold tracking-[0.3em] text-tomate uppercase">Ingredientes</p>
             <h2
               id="titulo-capas"
-              className="font-display mt-2 text-4xl leading-tight font-bold text-balance sm:text-5xl"
+              className="font-display text-4xl leading-tight font-bold text-balance sm:text-5xl"
             >
               Así se arma una pizza Nahuel
             </h2>
@@ -352,7 +355,6 @@ export default async function Home() {
               </li>
             ))}
           </ul>
-          <p className="mt-4 text-center text-xs text-humo">Imagen ilustrativa.</p>
         </div>
       </section>
 
@@ -361,7 +363,6 @@ export default async function Home() {
         <div className="mx-auto max-w-5xl px-5 py-20 sm:py-24">
           <Encabezado
             claro
-            eyebrow="Pizzas a la piedra"
             titulo="Nuestra Carta"
             texto="Pizzas clásicas y especiales, preparadas con ingredientes de calidad."
           />
@@ -385,20 +386,7 @@ export default async function Home() {
           </Reveal>
           <p className="mb-10 text-xs text-tinta">Fotografías referenciales.</p>
 
-          {pills.length > 0 && (
-            <ul className="mb-12 flex flex-wrap gap-2">
-              {pills.map((p) => (
-                <li key={p.id}>
-                  <a
-                    href={`#${p.id}`}
-                    className="block rounded-full border border-noche/20 px-4 py-1.5 text-sm font-medium transition hover:border-tomate hover:text-tomate-txt"
-                  >
-                    {p.texto}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          )}
+          <CartaNav enlaces={pills.map(({ id, texto }) => ({ id, texto }))} />
 
           {/* PIZZAS */}
           {hayPizzas && (
@@ -458,7 +446,7 @@ export default async function Home() {
                 <div className="mt-12 text-center">
                   <a
                     href="#completos"
-                    className="inline-block rounded-full bg-noche px-7 py-3.5 text-sm font-bold text-calido transition hover:bg-tomate"
+                    className="inline-block rounded-full bg-noche px-7 py-3.5 text-sm font-bold text-calido transition hover:bg-tomate-btn"
                   >
                     Ver carta completa
                   </a>
@@ -538,7 +526,7 @@ export default async function Home() {
         <div className="mx-auto max-w-5xl px-5 py-24 sm:py-32">
           {sushi.length === 0 ? (
             <Reveal className="max-w-md">
-              <p className="inline-block -rotate-2 rounded-sm bg-tomate px-4 py-1.5 text-sm font-bold tracking-[0.2em] text-calido uppercase">
+              <p className="inline-block -rotate-2 rounded-sm bg-tomate-btn px-4 py-1.5 text-sm font-bold tracking-[0.2em] text-calido uppercase">
                 Próximamente
               </p>
               <h2 className="font-display mt-4 text-6xl font-bold text-calido sm:text-7xl">Sushi</h2>
@@ -549,8 +537,7 @@ export default async function Home() {
             </Reveal>
           ) : (
             <Reveal className="max-w-md">
-              <p className="text-xs font-bold tracking-[0.3em] text-tomate uppercase">Carta de sushi</p>
-              <h2 className="font-display mt-2 text-6xl font-bold text-calido sm:text-7xl">Sushi</h2>
+              <h2 className="font-display text-6xl font-bold text-calido sm:text-7xl">Sushi</h2>
             </Reveal>
           )}
         </div>
@@ -572,7 +559,7 @@ export default async function Home() {
                               <span className="block text-sm leading-snug text-humo">{s.ingredientes}</span>
                             ) : null}
                           </span>
-                          <span className="font-bold text-tomate tabular-nums">{clp.format(s.precio)}</span>
+                          <span className="font-bold text-tomate-claro tabular-nums">{clp.format(s.precio)}</span>
                         </li>
                       ))}
                     </ul>
@@ -599,7 +586,7 @@ export default async function Home() {
             </div>
           </Reveal>
           <Reveal delay={120}>
-            <p className="text-xs font-bold tracking-[0.3em] text-tomate uppercase">Desde 2017</p>
+            <p className="text-xs font-bold tracking-[0.3em] text-tomate-claro uppercase">Desde 2017</p>
             <h2 className="font-display mt-2 text-4xl leading-tight font-bold text-balance sm:text-5xl">
               Pizzería artesanal en Cañete
             </h2>
@@ -613,7 +600,7 @@ export default async function Home() {
 
       {/* CTA DE PEDIDOS */}
       {waPedido ? (
-        <section aria-labelledby="cta-pedido" className="bg-tomate text-calido">
+        <section aria-labelledby="cta-pedido" className="bg-tomate-btn text-calido">
           <div className="mx-auto max-w-3xl px-5 py-16 text-center sm:py-20">
             <h2 id="cta-pedido" className="font-display text-4xl font-bold text-balance sm:text-5xl">
               ¿Quieres hacer un pedido?
@@ -634,6 +621,8 @@ export default async function Home() {
         </section>
       ) : null}
 
+      </main>
+
       {/* FOOTER */}
       <footer id="contacto" className="scroll-mt-20 border-t border-white/10 bg-noche px-5 py-14">
         <div className="mx-auto grid max-w-6xl gap-10 sm:grid-cols-2 lg:grid-cols-3">
@@ -652,37 +641,37 @@ export default async function Home() {
             </p>
           </div>
 
-          <address className="space-y-2 text-sm text-calido/85 not-italic">
-            <p className="text-xs font-bold tracking-[0.25em] text-tomate uppercase">Contacto</p>
+          <address className="space-y-0 text-sm text-calido/85 not-italic">
+            <p className="pb-2 text-xs font-bold tracking-[0.25em] text-tomate-claro uppercase">Contacto</p>
             {config?.direccion ? <p>{config.direccion}</p> : <p>Cañete, Chile</p>}
             {config?.horario ? <p className="whitespace-pre-line">{config.horario}</p> : null}
             {tel ? (
               <p>
-                <a className="underline-offset-4 hover:underline" href={`tel:${tel}`}>
+                <a className="inline-block py-2 underline-offset-4 hover:underline" href={`tel:${tel}`}>
                   {formatearTelefono(config?.telefono ?? tel)}
                 </a>
               </p>
             ) : null}
             {config?.email ? (
               <p>
-                <a className="underline-offset-4 hover:underline" href={`mailto:${config.email}`}>
+                <a className="inline-block py-2 underline-offset-4 hover:underline" href={`mailto:${config.email}`}>
                   {config.email}
                 </a>
               </p>
             ) : null}
           </address>
 
-          <ul className="space-y-2 text-sm text-calido/85">
-            <li className="text-xs font-bold tracking-[0.25em] text-tomate uppercase">Enlaces</li>
+          <ul className="text-sm text-calido/85">
+            <li className="pb-2 text-xs font-bold tracking-[0.25em] text-tomate-claro uppercase">Enlaces</li>
             <li>
-              <a className="underline-offset-4 hover:underline" href="#carta">
+              <a className="inline-block py-2 underline-offset-4 hover:underline" href="#carta">
                 Ver la carta
               </a>
             </li>
             {waPedido ? (
               <li>
                 <a
-                  className="underline-offset-4 hover:underline"
+                  className="inline-block py-2 underline-offset-4 hover:underline"
                   href={waPedido}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -694,7 +683,7 @@ export default async function Home() {
             {instagram ? (
               <li>
                 <a
-                  className="underline-offset-4 hover:underline"
+                  className="inline-block py-2 underline-offset-4 hover:underline"
                   href={`https://instagram.com/${instagram}`}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -714,9 +703,9 @@ export default async function Home() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Pedir por WhatsApp"
-          className="fixed right-5 bottom-5 z-40 grid size-14 place-items-center rounded-full bg-wa text-noche shadow-xl shadow-noche/40 transition hover:scale-110 hover:bg-wa-osc"
+          className="fixed right-4 bottom-4 z-40 grid size-12 place-items-center rounded-full bg-wa text-noche shadow-xl shadow-noche/40 transition hover:scale-110 hover:bg-wa-osc"
         >
-          <IconoChat className="size-7" />
+          <IconoChat className="size-6" />
         </a>
       ) : null}
     </>

@@ -6,7 +6,9 @@
   --color-crema: #f3e8d7;
   --color-calido: #fff9f1;
   --color-tomate: #e33b28;
-  --color-tomate-osc: #c42f1e;
+  --color-tomate-osc: #b02a1a;
+  --color-tomate-btn: #c9301e; /* fondo de botones con texto claro: 5,1:1 */
+  --color-tomate-claro: #f0624e; /* texto rojo sobre fondos oscuros: 5,8:1 */
   --color-tomate-txt: #b42d1b;
   --color-humo: #b9ad9d;
   --color-tinta: #5a4e43;
@@ -46,6 +48,14 @@ body {
 
 section[id] {
   scroll-margin-top: 4.5rem;
+}
+
+/* Categorías de la carta: dejan espacio para el navbar y el menú fijo de la carta */
+#pizzas,
+#completos,
+#papas,
+#bebidas {
+  scroll-margin-top: 8.5rem;
 }
 
 /* Aparición al hacer scroll (ver components/Reveal.tsx) */
