@@ -891,9 +891,10 @@ export default async function Home() {
             <section id="bebidas" className="mt-6">
               <Reveal>
                 <div className="grid rounded-3xl bg-calido shadow-[0_18px_40px_-24px_rgba(120,70,20,0.45)] ring-1 ring-noche/5 lg:grid-cols-[48fr_52fr]">
-                  <div className="flex flex-col p-2.5 sm:p-3">
-                    <div className="lg:flex-1">
-                      <div className="relative aspect-[16/11] overflow-hidden rounded-[1.25rem] lg:sticky lg:top-36 lg:aspect-[4/3]">
+                  <div className="p-2.5 sm:p-3">
+                    {/* Foto + chef forman un solo bloque que queda fijo mientras se recorre la lista */}
+                    <div className="lg:sticky lg:top-36">
+                      <div className="relative aspect-[16/11] overflow-hidden rounded-[1.25rem] lg:aspect-[4/3]">
                         <Image
                           src={fotoAcompanar("cocteleria") ?? "/images/cocteleria.webp"}
                           alt="Cóctel de naranja con hielo, cítricos y menta"
@@ -902,20 +903,19 @@ export default async function Home() {
                           className="object-cover object-center"
                         />
                       </div>
+                      {fotoAcompanar("chef") ? (
+                        <div aria-hidden="true" className="mt-6 hidden lg:block">
+                          <Image
+                            src="/images/acompanar/chef.webp"
+                            alt=""
+                            width={790}
+                            height={900}
+                            sizes="300px"
+                            className="mx-auto h-[clamp(0px,calc(100vh-39rem),26rem)] w-auto"
+                          />
+                        </div>
+                      ) : null}
                     </div>
-                    {/* Chef: acompaña la lista (solo pantallas anchas); queda fijo abajo mientras se recorre */}
-                    {fotoAcompanar("chef") ? (
-                      <div aria-hidden="true" className="hidden lg:sticky lg:bottom-6 lg:mt-6 lg:block">
-                        <Image
-                          src="/images/acompanar/chef.webp"
-                          alt=""
-                          width={790}
-                          height={900}
-                          sizes="300px"
-                          className="mx-auto h-[clamp(0px,calc(100vh-40rem),26rem)] w-auto"
-                        />
-                      </div>
-                    ) : null}
                   </div>
                   <div className="px-6 pt-6 pb-6 sm:px-8 sm:pt-8 sm:pb-8">
                     <h3 className="font-display flex items-center gap-3 text-3xl font-bold">
