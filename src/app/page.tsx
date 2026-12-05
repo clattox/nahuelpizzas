@@ -375,22 +375,16 @@ export default async function Home() {
             texto="Pizzas clásicas y especiales, preparadas con ingredientes de calidad."
           />
 
-          <Reveal className="mb-3 grid grid-cols-3 gap-2 sm:gap-4">
-            {[
-              { src: "02-pizza-clasica.jpg", alt: "Pizza con pepperoni y aceitunas negras" },
-              { src: "03-pizza-serrano.jpg", alt: "Pizza con jamón serrano y rúcula" },
-              { src: "04-pizza-champinones.jpg", alt: "Pizza con champiñones" },
-            ].map((f) => (
-              <div key={f.src} className="relative aspect-[4/5] overflow-hidden rounded-xl sm:aspect-[16/11]">
-                <Image
-                  src={`${IMG}/${f.src}`}
-                  alt={f.alt}
-                  fill
-                  sizes="(min-width: 1024px) 300px, 33vw"
-                  className="scale-[1.04] object-cover transition duration-500 hover:scale-110"
-                />
-              </div>
-            ))}
+          <Reveal className="mb-3">
+            <div className="relative aspect-[5/4] overflow-hidden rounded-xl sm:aspect-[2/1] lg:aspect-[12/5]">
+              <Image
+                src={`${IMG}/08-pizza-margarita-capas-panoramica.jpg`}
+                alt="Pizza Margarita en capas flotantes con albahaca, mozzarella gratinada, salsa de tomate y un hilo de aceite de oliva"
+                fill
+                sizes="(min-width: 1024px) 984px, 100vw"
+                className="object-cover object-[50%_45%]"
+              />
+            </div>
           </Reveal>
           <p className="mb-10 text-xs text-tinta">Fotografías referenciales.</p>
 
