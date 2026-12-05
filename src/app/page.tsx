@@ -338,7 +338,7 @@ export default async function Home() {
           />
 
           {/* Fotografía editorial con las etiquetas de los ingredientes integradas: nunca se recorta.
-              Celular: versión vertical; desde tablet: panorámica de hasta 1200 px. */}
+              Celular: versión vertical; desde tablet: panorámica de hasta 1600 px. */}
           <Reveal className="mb-10">
             <div className="overflow-hidden rounded-xl sm:hidden">
               <Image
@@ -350,13 +350,13 @@ export default async function Home() {
                 className="h-auto w-full"
               />
             </div>
-            <div className="relative left-1/2 hidden w-[min(calc(100vw-2.5rem),1200px)] -translate-x-1/2 overflow-hidden rounded-2xl sm:block">
+            <div className="relative left-1/2 hidden w-[min(calc(100vw-2.5rem),1600px)] -translate-x-1/2 overflow-hidden rounded-2xl sm:block">
               <Image
                 src={`${IMG}/11-carta-ingredientes-capas.jpg`}
                 alt="Pizza Margarita desarmada en capas flotantes, con sus ingredientes señalados: aceite de oliva, albahaca fresca, mozzarella, salsa pomodoro y masa casera"
                 width={1774}
                 height={887}
-                sizes="(min-width: 1240px) 1200px, calc(100vw - 2.5rem)"
+                sizes="(min-width: 1640px) 1600px, calc(100vw - 2.5rem)"
                 className="h-auto w-full"
               />
             </div>
