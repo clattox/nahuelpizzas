@@ -360,13 +360,21 @@ export default async function Home() {
               className="object-cover"
             />
           </div>
-          <div className="relative hidden aspect-[2.6/1] max-h-[800px] w-full lg:block min-[1740px]:aspect-[3/1]">
+          {/* Escritorio: altura parecida a la del sushi (~490 px). Por encima de 1464 px de ancho la
+              imagen deja de crecer (así no se recortan etiquetas) y sus bordes se funden con el fondo. */}
+          <div
+            className="relative mx-auto hidden aspect-[2.6/1] w-full max-w-[1464px] lg:block min-[1280px]:aspect-[3/1]"
+            style={{
+              maskImage: "linear-gradient(to right, transparent, black 4%, black 96%, transparent)",
+              WebkitMaskImage: "linear-gradient(to right, transparent, black 4%, black 96%, transparent)",
+            }}
+          >
             <Image
               src={`${IMG}/13-carta-ingredientes-panoramica.jpg`}
               alt="Pizza Margarita desarmada en capas flotantes, con sus ingredientes señalados: aceite de oliva, albahaca fresca, mozzarella, salsa pomodoro y masa casera"
               fill
-              sizes="100vw"
-              className="object-cover object-[45%_center] min-[1740px]:object-center"
+              sizes="(min-width: 1464px) 1464px, 100vw"
+              className="object-cover object-[45%_center] min-[1280px]:object-center"
             />
           </div>
         </Reveal>
