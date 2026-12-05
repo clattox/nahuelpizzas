@@ -339,49 +339,39 @@ export default async function Home() {
 
         </div>
 
-        {/* Banda a todo el ancho, como el hero y el sushi. La imagen trae sus textos integrados,
-            por eso nunca se recorta: se muestra completa y sus bordes se funden con el fondo oscuro.
-            Celular: versión vertical; desde tablet: panorámica de hasta 1200 px. */}
-        <div className="bg-noche py-6 sm:py-14">
-          <Reveal>
-            <div
-              className="mx-auto sm:hidden"
-              style={{
-                maskImage: "linear-gradient(to bottom, transparent, black 5%, black 95%, transparent)",
-                WebkitMaskImage: "linear-gradient(to bottom, transparent, black 5%, black 95%, transparent)",
-              }}
-            >
-              <Image
-                src={`${IMG}/12-carta-ingredientes-vertical.jpg`}
-                alt="Pizza Margarita desarmada en capas flotantes, con sus ingredientes señalados: aceite de oliva, albahaca fresca, mozzarella, salsa pomodoro y masa casera"
-                width={1122}
-                height={1402}
-                sizes="100vw"
-                className="h-auto w-full"
-              />
-            </div>
-            <div
-              className="mx-auto hidden w-full max-w-[1200px] sm:block"
-              style={{
-                maskImage: "linear-gradient(to right, transparent, black 2.5%, black 97.5%, transparent), linear-gradient(to bottom, transparent, black 6%, black 94%, transparent)",
-                WebkitMaskImage: "linear-gradient(to right, transparent, black 2.5%, black 97.5%, transparent), linear-gradient(to bottom, transparent, black 6%, black 94%, transparent)",
-                maskComposite: "intersect",
-                WebkitMaskComposite: "source-in",
-              }}
-            >
-              <Image
-                src={`${IMG}/11-carta-ingredientes-capas.jpg`}
-                alt="Pizza Margarita desarmada en capas flotantes, con sus ingredientes señalados: aceite de oliva, albahaca fresca, mozzarella, salsa pomodoro y masa casera"
-                width={1774}
-                height={887}
-                sizes="(min-width: 1200px) 1200px, 100vw"
-                className="h-auto w-full"
-              />
-            </div>
-          </Reveal>
-        </div>
+        {/* Pieza a todo el ancho, de borde a borde, como el hero y el sushi. La imagen trae sus textos
+            integrados, así que no se superpone nada y el encuadre no corta etiquetas.
+            Celular: versión vertical. Tablet: 2:1. Escritorio: panorámica ultra ancha. */}
+        <Reveal className="bg-noche">
+          <Image
+            src={`${IMG}/12-carta-ingredientes-vertical.jpg`}
+            alt="Pizza Margarita desarmada en capas flotantes, con sus ingredientes señalados: aceite de oliva, albahaca fresca, mozzarella, salsa pomodoro y masa casera"
+            width={1122}
+            height={1402}
+            sizes="100vw"
+            className="h-auto w-full sm:hidden"
+          />
+          <div className="relative hidden aspect-[2/1] sm:block lg:hidden">
+            <Image
+              src={`${IMG}/11-carta-ingredientes-capas.jpg`}
+              alt="Pizza Margarita desarmada en capas flotantes, con sus ingredientes señalados: aceite de oliva, albahaca fresca, mozzarella, salsa pomodoro y masa casera"
+              fill
+              sizes="100vw"
+              className="object-cover"
+            />
+          </div>
+          <div className="relative hidden aspect-[2.6/1] max-h-[800px] w-full lg:block min-[1740px]:aspect-[3/1]">
+            <Image
+              src={`${IMG}/13-carta-ingredientes-panoramica.jpg`}
+              alt="Pizza Margarita desarmada en capas flotantes, con sus ingredientes señalados: aceite de oliva, albahaca fresca, mozzarella, salsa pomodoro y masa casera"
+              fill
+              sizes="100vw"
+              className="object-cover object-[45%_center] min-[1740px]:object-center"
+            />
+          </div>
+        </Reveal>
 
-        <div className="mx-auto max-w-5xl px-5 pt-10 pb-20 sm:pt-12 sm:pb-24">
+        <div className="mx-auto max-w-5xl px-5 pt-10 pb-20 sm:pb-24">
 
           <CartaNav enlaces={pills.map(({ id, texto }) => ({ id, texto }))} />
 
