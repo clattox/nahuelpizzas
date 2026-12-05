@@ -10,7 +10,7 @@ export default function NotFound() {
           alt="Nahuel Pizzas"
           width={96}
           height={96}
-          className="mx-auto size-24 rounded-full ring-1 ring-calido/30"
+          className="mx-auto size-24"
         />
         <h1 className="font-display mt-8 text-4xl font-bold text-balance text-calido sm:text-5xl">
           Esta página no está en la carta

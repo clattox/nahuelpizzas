@@ -29,7 +29,7 @@ export default function Navbar() {
             width={80}
             height={80}
             priority
-            className="size-11 shrink-0 rounded-full ring-1 ring-calido/30"
+            className="size-11 shrink-0"
           />
           <span className="flex min-w-0 flex-col leading-none">
             <span className="font-display text-xl font-bold tracking-tight text-calido sm:text-2xl">

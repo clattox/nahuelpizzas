@@ -727,7 +727,7 @@ export default async function Home() {
               alt="Nahuel Pizzas, desde 2017"
               width={96}
               height={96}
-              className="size-20 rounded-full ring-1 ring-calido/30"
+              className="size-20"
             />
             <p className="text-sm leading-relaxed text-humo">
               La calidad no se transa.
