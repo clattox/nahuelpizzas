@@ -1,0 +1,8 @@
+nombre: "Promo 20 vegetariana"
+orden: 5
+categoria: promos
+ingredientes: "10 piezas rellenas de champiñones tempura, queso crema y cebollín, envueltas en palta. 10 piezas rellenas de palmito y palta envueltas en queso crema."
+detalle: "20 piezas"
+precio: 8990
+activo: true
+foto: "/images/productos/promo-20-vegetariana/foto.webp"

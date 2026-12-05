@@ -1,0 +1,8 @@
+nombre: "Banana Roll"
+orden: 7
+categoria: rolls
+ingredientes: "Envuelto en plátano maduro, relleno con camarón furay, palta y queso, bañado en salsa teriyaki, con toques de sésamo y ciboulette."
+detalle: "10 piezas"
+precio: 8290
+activo: true
+foto: "/images/productos/banana-roll/foto.webp"

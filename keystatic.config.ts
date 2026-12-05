@@ -31,6 +31,16 @@ export default config({
         premium_xl: fields.number({ label: 'Premium — XL', defaultValue: 19990 }),
       },
     }),
+
+    preciosSushi: singleton({
+      label: 'Precios Rolls (combos)',
+      path: 'src/content/precios-sushi',
+      schema: {
+        roll_1: fields.number({ label: '1 roll (10 piezas)', defaultValue: 8290 }),
+        roll_2: fields.number({ label: '2 rolls a elección (20 piezas)', defaultValue: 14490 }),
+        roll_3: fields.number({ label: '3 rolls a elección (30 piezas)', defaultValue: 19990 }),
+      },
+    }),
   },
 
   collections: {
@@ -129,6 +139,7 @@ export default config({
         categoria: fields.select({
           label: 'Categoría',
           options: [
+            { label: 'Promos', value: 'promos' },
             { label: 'Rolls', value: 'rolls' },
             { label: 'Nigiris', value: 'nigiris' },
             { label: 'Entradas', value: 'entradas' },
@@ -136,8 +147,14 @@ export default config({
           ],
           defaultValue: 'rolls',
         }),
-        ingredientes: fields.text({ label: 'Ingredientes', multiline: true }),
+        ingredientes: fields.text({ label: 'Descripción / ingredientes', multiline: true }),
+        detalle: fields.text({ label: 'Detalle (ej. 10 piezas)' }),
         precio: fields.number({ label: 'Precio' }),
+        foto: fields.image({
+          label: 'Foto (opcional)',
+          directory: 'public/images/productos',
+          publicPath: '/images/productos/',
+        }),
         activo: fields.checkbox({ label: 'Visible en carta', defaultValue: true }),
       },
     }),

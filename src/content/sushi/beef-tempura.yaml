@@ -1,0 +1,8 @@
+nombre: "Beef Tempura"
+orden: 9
+categoria: rolls
+ingredientes: "Roll apanado en panko, relleno de carne salteada, champiñón furay, cebollín y queso."
+detalle: "10 piezas"
+precio: 8290
+activo: true
+foto: "/images/productos/beef-tempura/foto.webp"

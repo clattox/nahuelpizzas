@@ -1,0 +1,8 @@
+nombre: "Promo 20 premium"
+orden: 4
+categoria: promos
+ingredientes: "10 piezas rellenas de salmón y palta, envueltas en queso crema. 10 piezas rellenas de camarones y queso crema, envueltas en ciboulette."
+detalle: "20 piezas"
+precio: 8990
+activo: true
+foto: "/images/productos/promo-20-premium/foto.webp"

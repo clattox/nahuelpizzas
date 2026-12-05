@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { AgregarFila, AgregarPizza, CarritoProvider, type Tamano } from "@/components/Carrito";
+import { AgregarFila, AgregarPizza, AgregarSushi, CarritoProvider, type Tamano } from "@/components/Carrito";
 import CartaNav from "@/components/CartaNav";
 import Navbar from "@/components/Navbar";
 import Reveal from "@/components/Reveal";
@@ -18,13 +18,6 @@ const CATEGORIAS_BEBIDAS = [
   { valor: "shots", titulo: "Shots" },
   { valor: "cervezas", titulo: "Shop y Cervezas" },
   { valor: "sin-alcohol", titulo: "Sin Alcohol" },
-];
-
-const CATEGORIAS_SUSHI = [
-  { valor: "rolls", titulo: "Rolls" },
-  { valor: "nigiris", titulo: "Nigiris" },
-  { valor: "entradas", titulo: "Entradas" },
-  { valor: "especiales", titulo: "Especiales" },
 ];
 
 const CARACTERISTICAS = [
@@ -198,6 +191,49 @@ function ListaPizzas({
   );
 }
 
+// Tarjeta de sushi (promos y rolls): foto 3:2, descripción tal como la entrega el cliente y botón de pedido.
+function SushiCard({ item, n, prefijo }: { item: Item; n: number; prefijo: string }) {
+  return (
+    <li>
+      <Reveal delay={(n % 3) * 80} className="h-full">
+        <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-noche">
+          <div className="relative aspect-[3/2] bg-carbon">
+            {item.foto ? (
+              <Image
+                src={item.foto}
+                alt={`${prefijo}${item.nombre}`}
+                fill
+                sizes="(min-width: 1024px) 340px, (min-width: 640px) 45vw, 100vw"
+                className="object-cover"
+              />
+            ) : null}
+          </div>
+          <div className="flex flex-1 flex-col p-5">
+            <div className="flex items-start justify-between gap-3">
+              <h4 className="font-display text-xl font-bold text-calido">{item.nombre}</h4>
+              {item.detalle ? (
+                <span className="shrink-0 rounded-full border border-calido/25 px-2.5 py-1 text-xs whitespace-nowrap text-humo">
+                  {item.detalle}
+                </span>
+              ) : null}
+            </div>
+            <p className="mt-2 flex-1 text-[15px] leading-relaxed text-calido/80">{item.ingredientes}</p>
+            <p className="font-display mt-4 text-2xl font-bold text-calido tabular-nums">{clp.format(item.precio)}</p>
+            <div className="mt-3">
+              <AgregarSushi
+                id={`sushi-${item.slug}`}
+                nombre={`${prefijo}${item.nombre}`}
+                detalle={item.detalle}
+                precio={item.precio}
+              />
+            </div>
+          </div>
+        </article>
+      </Reveal>
+    </li>
+  );
+}
+
 function Fila({ item, grupo }: { item: Item; grupo: string }) {
   return (
     <li className="flex items-baseline gap-3 py-2.5">
@@ -251,7 +287,7 @@ function IconoChat({ className = "size-5" }: { className?: string }) {
 }
 
 export default async function Home() {
-  const { clasicas, premium, completos, papas, bebidas, sushi, precios, config } =
+  const { clasicas, premium, completos, papas, bebidas, sushi, precios, preciosSushi, config } =
     await getCarta();
 
   const hayPizzas = clasicas.length + premium.length > 0;
@@ -287,11 +323,15 @@ export default async function Home() {
     items: bebidas.filter((b) => b.categoria === c.valor),
   })).filter((c) => c.items.length > 0);
 
+  const sushiPromos = sushi.filter((x) => x.categoria === "promos");
+  const sushiRolls = sushi.filter((x) => x.categoria === "rolls");
+
   const pills = [
     { id: "pizzas", texto: "Pizzas", visible: hayPizzas },
     { id: "completos", texto: "Completos", visible: completos.length > 0 },
     { id: "papas", texto: "Papas", visible: papas.length > 0 },
     { id: "bebidas", texto: "Bebidas", visible: bebidas.length > 0 },
+    { id: "sushi", texto: "Sushi", visible: sushi.length > 0 },
   ].filter((p) => p.visible);
 
   return (
@@ -645,17 +685,21 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* SUSHI: "Próximamente" hasta que existan productos cargados en Keystatic */}
+      {/* SUSHI: promos y rolls cargados desde Keystatic; "Próximamente" mientras no haya productos */}
       <section id="sushi" className="relative isolate overflow-hidden bg-noche">
-        <Image
-          src={`${IMG}/05-sushi-proximamente.jpg`}
-          alt=""
-          fill
-          sizes="100vw"
-          className="-z-20 object-cover object-[60%_50%]"
-        />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-noche via-noche/80 to-noche/20 max-sm:bg-noche/70" />
-        <div className="mx-auto max-w-5xl px-5 py-24 sm:py-32">
+        {sushi.length === 0 ? (
+          <>
+            <Image
+              src={`${IMG}/05-sushi-proximamente.jpg`}
+              alt=""
+              fill
+              sizes="100vw"
+              className="-z-20 object-cover object-[60%_50%]"
+            />
+            <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-noche via-noche/80 to-noche/20 max-sm:bg-noche/70" />
+          </>
+        ) : null}
+        <div className="mx-auto max-w-6xl px-5 py-24 sm:py-32">
           {sushi.length === 0 ? (
             <Reveal className="max-w-md">
               <p className="inline-block -rotate-2 rounded-sm bg-tomate-btn px-4 py-1.5 text-sm font-bold tracking-[0.2em] text-calido uppercase">
@@ -668,39 +712,65 @@ export default async function Home() {
               <p className="mt-6 text-xs text-calido/60">Imagen ilustrativa y provisional.</p>
             </Reveal>
           ) : (
-            <Reveal className="max-w-md">
-              <h2 className="font-display text-6xl font-bold text-calido sm:text-7xl">Sushi</h2>
-            </Reveal>
+            <>
+              <Reveal className="max-w-md">
+                <h2 className="font-display text-6xl font-bold text-calido sm:text-7xl">Sushi</h2>
+                <p className="mt-4 text-lg text-calido/85">Elige una promo o arma tu pedido de rolls.</p>
+              </Reveal>
+
+              {sushiPromos.length > 0 && (
+                <div className="mt-14">
+                  <h3 className="font-display text-3xl font-bold text-calido">Promos</h3>
+                  <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                    {sushiPromos.map((p, i) => (
+                      <SushiCard key={p.slug} item={p} n={i} prefijo="" />
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {sushiRolls.length > 0 && (
+                <div className="mt-16">
+                  <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+                    <div className="max-w-md">
+                      <h3 className="font-display text-3xl font-bold text-calido">Rolls Nahuel Classic</h3>
+                      <p className="mt-2 text-calido/80">
+                        Una selección de sabores y combinaciones en cada uno de nuestros rolls.
+                      </p>
+                    </div>
+                    <dl className="grid grid-cols-3 divide-x divide-calido/20 rounded-2xl border border-white/10 bg-noche text-center lg:min-w-[26rem]">
+                      {[
+                        { etiqueta: "1 roll", piezas: "10 piezas", precio: preciosSushi?.roll_1 ?? 0 },
+                        { etiqueta: "2 rolls", piezas: "20 piezas", precio: preciosSushi?.roll_2 ?? 0 },
+                        { etiqueta: "3 rolls", piezas: "30 piezas", precio: preciosSushi?.roll_3 ?? 0 },
+                      ]
+                        .filter((f) => f.precio > 0)
+                        .map((f) => (
+                          <div key={f.etiqueta} className="px-2 py-3">
+                            <dt className="text-[11px] tracking-widest text-humo uppercase">{f.etiqueta}</dt>
+                            <dd className="font-display mt-1 text-xl font-bold text-calido tabular-nums sm:text-2xl">
+                              {clp.format(f.precio)}
+                            </dd>
+                            <dd className="text-xs text-humo">{f.piezas}</dd>
+                          </div>
+                        ))}
+                    </dl>
+                  </div>
+                  <p className="mt-3 text-sm text-humo">
+                    Los precios de 2 y 3 rolls son a tu elección. El subtotal del pedido es referencial: la promoción
+                    se confirma por WhatsApp.
+                  </p>
+                  <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                    {sushiRolls.map((r, i) => (
+                      <SushiCard key={r.slug} item={r} n={i} prefijo="Roll " />
+                    ))}
+                  </ul>
+                </div>
+              )}
+              <p className="mt-10 text-xs text-humo">Fotografías referenciales.</p>
+            </>
           )}
         </div>
-        {sushi.length > 0 && (
-          <div className="mx-auto grid max-w-5xl gap-6 px-5 pb-24">
-            {CATEGORIAS_SUSHI.map((c) => {
-              const items = sushi.filter((s) => s.categoria === c.valor);
-              if (items.length === 0) return null;
-              return (
-                <Reveal key={c.valor}>
-                  <div className="rounded-2xl border border-white/10 bg-noche/80 p-6 backdrop-blur">
-                    <h3 className="font-display text-2xl font-bold">{c.titulo}</h3>
-                    <ul className="mt-2 divide-y divide-white/10">
-                      {items.map((s) => (
-                        <li key={s.slug} className="flex items-baseline justify-between gap-4 py-3">
-                          <span>
-                            <span className="font-bold">{s.nombre}</span>
-                            {s.ingredientes ? (
-                              <span className="block text-sm leading-snug text-humo">{s.ingredientes}</span>
-                            ) : null}
-                          </span>
-                          <span className="font-bold text-tomate-claro tabular-nums">{clp.format(s.precio)}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </Reveal>
-              );
-            })}
-          </div>
-        )}
       </section>
 
       {/* NOSOTROS */}
@@ -791,6 +861,9 @@ export default async function Home() {
                 </a>
               </p>
             ) : null}
+            <p className="pt-5 pb-2 text-xs font-bold tracking-[0.25em] text-tomate-claro uppercase">Medios de pago</p>
+            <p>Débito o crédito.</p>
+            <p>Efectivo y transferencia: 10% de descuento.</p>
           </address>
 
           <ul className="text-sm text-calido/85">

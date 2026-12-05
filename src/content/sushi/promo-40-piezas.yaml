@@ -1,0 +1,8 @@
+nombre: "Promo 40 piezas"
+orden: 8
+categoria: promos
+ingredientes: "10 piezas apanadas rellenas de pollo, queso crema y cebollín. 10 piezas rellenas de kanikama y queso crema envueltas en nori. 10 piezas rellenas de camarones apanados y palta envueltas en ciboulette. 10 piezas rellenas de champiñones tempura, queso crema y cebollín, envueltas en palta."
+detalle: "40 piezas"
+precio: 15990
+activo: true
+foto: "/images/productos/promo-40-piezas/foto.webp"

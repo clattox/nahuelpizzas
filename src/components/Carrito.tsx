@@ -419,6 +419,9 @@ export function CarritoProvider({ telefono, children }: { telefono: string; chil
                 <p className="mt-1 text-xs leading-snug text-tinta">
                   Precios de la carta. No incluye promociones ni despacho: el local los confirma por WhatsApp.
                 </p>
+                <p className="mt-1 text-xs leading-snug text-tinta">
+                  Pagas con débito o crédito. Efectivo o transferencia tienen 10% de descuento.
+                </p>
                 <button
                   type="submit"
                   className="mt-3 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-tomate-btn px-6 text-base font-bold text-calido transition hover:bg-tomate-osc active:scale-[.98]"
@@ -484,6 +487,31 @@ export function AgregarFila({ id, nombre, detalle, precio }: NuevaLinea) {
       }`}
     >
       <span aria-hidden>{ok ? "✓" : "+"}</span>
+    </button>
+  );
+}
+
+// Botón "Agregar al pedido" de ancho completo para productos de precio único (sushi).
+export function AgregarSushi({ id, nombre, detalle, precio }: NuevaLinea) {
+  const { habilitado, agregar } = useCarrito();
+  const [ok, marcar] = useAgregado();
+  if (!habilitado || precio <= 0) return null;
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        agregar({ id, nombre, detalle, precio });
+        marcar();
+      }}
+      className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-tomate-btn px-4 text-sm font-bold text-calido transition hover:bg-tomate-osc active:scale-[.98]"
+    >
+      {ok ? (
+        <>
+          <span aria-hidden>✓</span> Agregado al pedido
+        </>
+      ) : (
+        <>Agregar al pedido · {clp.format(precio)}</>
+      )}
     </button>
   );
 }

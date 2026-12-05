@@ -1,0 +1,8 @@
+nombre: "Promo 20 clásica"
+orden: 1
+categoria: promos
+ingredientes: "10 piezas rellenas de pollo y palta envueltas en sésamo. 10 piezas rellenas de salmón, queso crema y cebollín, envueltas en palta."
+detalle: "20 piezas"
+precio: 8990
+activo: true
+foto: "/images/productos/promo-20-clasica/foto.webp"

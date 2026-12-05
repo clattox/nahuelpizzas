@@ -71,6 +71,7 @@ export async function getCarta() {
     leer("sushi"),
   ]);
   const precios = await reader.singletons.preciosPizzas.read();
+  const preciosSushi = await reader.singletons.preciosSushi.read();
   const config = await reader.singletons.configuracion.read();
-  return { clasicas, premium, completos, papas, bebidas, sushi, precios, config };
+  return { clasicas, premium, completos, papas, bebidas, sushi, precios, preciosSushi, config };
 }

@@ -1,0 +1,8 @@
+nombre: "California Acevichado"
+orden: 2
+categoria: rolls
+ingredientes: "Envuelto en sésamo relleno con palta y atún, bañado en salsa acevichada con toques de furikake."
+detalle: "10 piezas"
+precio: 8290
+activo: true
+foto: "/images/productos/california-acevichado/foto.webp"
