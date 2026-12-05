@@ -554,9 +554,9 @@ export default async function Home() {
 
       {/* CARACTERÍSTICAS */}
       <section aria-label="Lo que nos distingue" className="bg-carbon">
-        <ul className="mx-auto grid max-w-6xl gap-px px-5 py-10 sm:grid-cols-3 sm:gap-8 sm:py-12">
+        <ul className="mx-auto grid max-w-6xl gap-px px-5 py-5 sm:grid-cols-3 sm:gap-8 sm:py-6">
           {CARACTERISTICAS.map((c) => (
-            <li key={c.titulo} className="flex items-center gap-4 py-3 sm:flex-col sm:text-center">
+            <li key={c.titulo} className="flex items-center gap-4 py-2 sm:justify-center sm:py-0">
               <span className="shrink-0 text-tomate-claro">
                 <svg
                   viewBox="0 0 24 24"
@@ -565,7 +565,7 @@ export default async function Home() {
                   strokeWidth="1.7"
                   strokeLinejoin="round"
                   strokeLinecap="round"
-                  className="size-9"
+                  className="size-8"
                   aria-hidden
                 >
                   <path d={c.icono} />
