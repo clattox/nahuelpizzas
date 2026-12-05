@@ -1,5 +1,5 @@
-nombre: "Campera"
+nombre: Campera
 orden: 1
-ingredientes: "Pollo, champiñón, choclo y pimientos asados al oliva."
+ingredientes: Pollo, champiñón, choclo y pimientos rojos asados al oliva.
+foto: /images/productos/campera/foto.webp
 activo: true
-foto: "/images/productos/campera/foto.webp"
