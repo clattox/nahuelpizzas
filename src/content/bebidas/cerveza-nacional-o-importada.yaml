@@ -1,4 +1,5 @@
 nombre: "Cerveza nacional o importada"
+orden: 46
 categoria: "cervezas"
 precio: 2500
 detalle: "Consultar stock"

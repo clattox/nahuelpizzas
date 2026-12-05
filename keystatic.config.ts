@@ -8,7 +8,7 @@ export default config({
       label: 'Configuración',
       path: 'src/content/config',
       schema: {
-        telefono: fields.text({ label: 'Teléfono WhatsApp', defaultValue: '+56966156408' }),
+        telefono: fields.text({ label: 'Teléfono', defaultValue: '+56966156408' }),
         direccion: fields.text({ label: 'Dirección', defaultValue: 'Uribe #152, Cañete' }),
         instagram: fields.text({ label: 'Instagram', defaultValue: 'nahuel_pizzas' }),
         email: fields.text({ label: 'Email', defaultValue: 'nahuelpizzas@gmail.com' }),
@@ -40,6 +40,7 @@ export default config({
       slugField: 'nombre',
       schema: {
         nombre: fields.slug({ name: { label: 'Nombre' } }),
+        orden: fields.number({ label: 'Orden en la carta', defaultValue: 0 }),
         ingredientes: fields.text({ label: 'Ingredientes', multiline: true }),
         activo: fields.checkbox({ label: 'Visible en carta', defaultValue: true }),
       },
@@ -51,6 +52,7 @@ export default config({
       slugField: 'nombre',
       schema: {
         nombre: fields.slug({ name: { label: 'Nombre' } }),
+        orden: fields.number({ label: 'Orden en la carta', defaultValue: 0 }),
         ingredientes: fields.text({ label: 'Ingredientes', multiline: true }),
         activo: fields.checkbox({ label: 'Visible en carta', defaultValue: true }),
       },
@@ -62,6 +64,7 @@ export default config({
       slugField: 'nombre',
       schema: {
         nombre: fields.slug({ name: { label: 'Nombre' } }),
+        orden: fields.number({ label: 'Orden en la carta', defaultValue: 0 }),
         precio: fields.number({ label: 'Precio' }),
         activo: fields.checkbox({ label: 'Visible en carta', defaultValue: true }),
       },
@@ -73,6 +76,7 @@ export default config({
       slugField: 'nombre',
       schema: {
         nombre: fields.slug({ name: { label: 'Nombre' } }),
+        orden: fields.number({ label: 'Orden en la carta', defaultValue: 0 }),
         precio: fields.number({ label: 'Precio' }),
         activo: fields.checkbox({ label: 'Visible en carta', defaultValue: true }),
       },
@@ -84,6 +88,7 @@ export default config({
       slugField: 'nombre',
       schema: {
         nombre: fields.slug({ name: { label: 'Nombre' } }),
+        orden: fields.number({ label: 'Orden en la carta', defaultValue: 0 }),
         categoria: fields.select({
           label: 'Categoría',
           options: [
@@ -108,6 +113,7 @@ export default config({
       slugField: 'nombre',
       schema: {
         nombre: fields.slug({ name: { label: 'Nombre' } }),
+        orden: fields.number({ label: 'Orden en la carta', defaultValue: 0 }),
         categoria: fields.select({
           label: 'Categoría',
           options: [
