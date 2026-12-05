@@ -277,7 +277,7 @@ export default async function Home() {
 
   return (
     <>
-      <Navbar whatsapp={waPedido} />
+      <Navbar />
 
       <main>
       {/* HERO */}
@@ -763,9 +763,9 @@ export default async function Home() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Pedir por WhatsApp"
-          className="fixed right-4 bottom-4 z-40 grid size-12 place-items-center rounded-full bg-wa text-noche shadow-xl shadow-noche/40 transition hover:scale-110 hover:bg-wa-osc"
+          className="fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 grid size-14 place-items-center rounded-full bg-mostaza text-carbon shadow-lg shadow-noche/40 transition duration-200 hover:scale-105 hover:bg-mostaza-osc hover:shadow-xl active:scale-95"
         >
-          <IconoChat className="size-6" />
+          <IconoWhatsApp className="size-7" />
         </a>
       ) : null}
     </>
