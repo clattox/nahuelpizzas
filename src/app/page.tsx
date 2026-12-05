@@ -286,10 +286,12 @@ export default async function Home() {
         {/* Panorama de 1672×348: desde tablet se ve completo, sin recortes. Su parte superior,
             oscura, se difumina hacia el fondo y queda detrás del lema. */}
         <div
-          className="relative -mt-14 h-72 w-full sm:-mt-20 sm:h-auto sm:aspect-[1672/348]"
+          className="relative -mt-20 h-72 w-full sm:-mt-[11vw] sm:h-auto sm:aspect-[1672/348]"
           style={{
-            maskImage: "linear-gradient(to bottom, transparent 0%, black 42%)",
-            WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, black 42%)",
+            maskImage:
+              "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.3) 32%, black 68%)",
+            WebkitMaskImage:
+              "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.3) 32%, black 68%)",
           }}
         >
           <Image
