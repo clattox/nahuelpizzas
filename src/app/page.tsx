@@ -333,39 +333,6 @@ export default async function Home() {
         </ul>
       </section>
 
-      {/* ANATOMÍA DE LA PIZZA */}
-      <section aria-labelledby="titulo-capas" className="bg-noche">
-        <div className="mx-auto max-w-5xl px-5 py-20 sm:py-24">
-          <Reveal className="mb-10 text-center">
-            <h2
-              id="titulo-capas"
-              className="font-display text-4xl leading-tight font-bold text-balance sm:text-5xl"
-            >
-              Así se arma una pizza Nahuel
-            </h2>
-          </Reveal>
-          <Reveal>
-            <div className="relative aspect-[3/2] overflow-hidden rounded-2xl border border-white/10">
-              <Image
-                src={`${IMG}/07-pizza-capas.jpg`}
-                alt="Pizza Margarita desarmada en capas flotantes: masa casera, salsa pomodoro, mozzarella, albahaca fresca y aceite de oliva"
-                fill
-                sizes="(min-width: 1024px) 960px, 100vw"
-                className="object-cover"
-              />
-            </div>
-          </Reveal>
-          <ul className="mt-6 grid grid-cols-2 gap-x-6 gap-y-2 text-sm text-calido/85 sm:hidden">
-            {["Masa casera", "Salsa pomodoro", "Mozzarella", "Albahaca fresca", "Aceite de oliva"].map((t) => (
-              <li key={t} className="flex items-center gap-2">
-                <span aria-hidden className="size-1.5 rounded-full bg-tomate" />
-                {t}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
       {/* CARTA */}
       <section id="carta" className="bg-crema text-noche">
         <div className="mx-auto max-w-5xl px-5 py-20 sm:py-24">
