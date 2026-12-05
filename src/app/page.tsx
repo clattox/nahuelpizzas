@@ -1113,6 +1113,16 @@ export default async function Home() {
                 </a>
               </li>
             ) : null}
+            <li>
+              <a className="inline-block py-2 underline-offset-4 hover:underline" href="/privacidad">
+                Política de privacidad
+              </a>
+            </li>
+            <li>
+              <a className="inline-block py-2 underline-offset-4 hover:underline" href="/cookies">
+                Política de cookies
+              </a>
+            </li>
           </ul>
         </div>
       </footer>
