@@ -792,7 +792,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="titulo-acompanar" className="relative overflow-hidden bg-[#fff0d9] text-noche">
+      <section aria-labelledby="titulo-acompanar" className="relative overflow-clip bg-[#fff0d9] text-noche">
         {/* Decoración: porción de pizza, tomate y hojas (solo pantallas anchas) */}
         <svg aria-hidden="true" viewBox="0 0 120 120" className="pointer-events-none absolute top-8 right-10 hidden size-28 rotate-[8deg] text-mostaza-vivo/45 xl:block" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
           <path d="M60 14c22 2 40 12 52 26L72 108c-4 6-12 6-15 0L10 40C22 24 40 14 60 14Z" />
@@ -890,17 +890,32 @@ export default async function Home() {
           {bebidas.length > 0 && (
             <section id="bebidas" className="mt-6">
               <Reveal>
-                <div className="grid overflow-clip rounded-3xl bg-calido shadow-[0_18px_40px_-24px_rgba(120,70,20,0.45)] ring-1 ring-noche/5 lg:grid-cols-[48fr_52fr]">
-                  <div className="p-2.5 sm:p-3">
-                    <div className="relative aspect-[16/11] overflow-hidden rounded-[1.25rem] lg:sticky lg:top-28 lg:aspect-auto lg:h-[min(40rem,calc(100vh-8rem))]">
-                      <Image
-                        src={fotoAcompanar("cocteleria") ?? "/images/cocteleria.webp"}
-                        alt="Cóctel de naranja con hielo, cítricos y menta"
-                        fill
-                        sizes="(min-width: 1024px) 600px, 94vw"
-                        className="object-cover object-center"
-                      />
+                <div className="grid rounded-3xl bg-calido shadow-[0_18px_40px_-24px_rgba(120,70,20,0.45)] ring-1 ring-noche/5 lg:grid-cols-[48fr_52fr]">
+                  <div className="flex flex-col p-2.5 sm:p-3">
+                    <div className="lg:flex-1">
+                      <div className="relative aspect-[16/11] overflow-hidden rounded-[1.25rem] lg:sticky lg:top-36 lg:aspect-[4/3]">
+                        <Image
+                          src={fotoAcompanar("cocteleria") ?? "/images/cocteleria.webp"}
+                          alt="Cóctel de naranja con hielo, cítricos y menta"
+                          fill
+                          sizes="(min-width: 1024px) 600px, 94vw"
+                          className="object-cover object-center"
+                        />
+                      </div>
                     </div>
+                    {/* Chef: acompaña la lista (solo pantallas anchas); queda fijo abajo mientras se recorre */}
+                    {fotoAcompanar("chef") ? (
+                      <div aria-hidden="true" className="hidden lg:sticky lg:bottom-6 lg:mt-6 lg:block">
+                        <Image
+                          src="/images/acompanar/chef.webp"
+                          alt=""
+                          width={790}
+                          height={900}
+                          sizes="300px"
+                          className="mx-auto h-[clamp(0px,calc(100vh-40rem),26rem)] w-auto"
+                        />
+                      </div>
+                    ) : null}
                   </div>
                   <div className="px-6 pt-6 pb-6 sm:px-8 sm:pt-8 sm:pb-8">
                     <h3 className="font-display flex items-center gap-3 text-3xl font-bold">
