@@ -355,7 +355,7 @@ export default async function Home() {
                 <path d="M2 30 L40 38" />
                 <path d="M12 52 L38 48" />
               </svg>
-              <span className="anim-lettering font-brush block -rotate-2 text-[1.45em] leading-[0.95] text-calido drop-shadow-[0_2px_8px_rgba(23,19,16,0.55)]">
+              <span className="anim-lettering font-brush block -rotate-3 text-[1.7em] leading-[0.95] text-calido [-webkit-text-stroke:0.03em_currentColor] drop-shadow-[0_2px_8px_rgba(23,19,16,0.55)]">
                 La calidad
               </span>
             </span>
@@ -364,19 +364,33 @@ export default async function Home() {
                 aria-hidden
                 viewBox="0 0 640 140"
                 preserveAspectRatio="none"
-                className="anim-pincelada absolute inset-0 size-full text-mostaza"
+                className="anim-pincelada absolute -inset-x-[3%] inset-y-0 h-full w-[106%] overflow-visible text-mostaza"
               >
-                <path
-                  fill="currentColor"
-                  d="M6 46 L18 30 L10 22 L40 26 L120 14 L260 20 L420 12 L560 18 L626 8 L614 26 L634 38 L618 52 L630 70 L612 84 L632 100 L600 112 L430 124 L300 118 L150 128 L60 120 L20 126 L30 108 L8 96 L22 80 L4 66 Z"
-                />
-                <g stroke="#c3922f" strokeWidth="3" strokeLinecap="round" opacity="0.45">
-                  <path d="M40 44 H300" />
-                  <path d="M360 36 H600" />
-                  <path d="M24 70 H210" />
-                  <path d="M260 66 H520" />
-                  <path d="M60 96 H380" />
-                  <path d="M430 94 H590" />
+                <defs>
+                  <filter id="pintura" x="-5%" y="-20%" width="110%" height="140%">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.018 0.09" numOctaves="3" seed="7" result="r" />
+                    <feDisplacementMap in="SourceGraphic" in2="r" scale="14" />
+                  </filter>
+                </defs>
+                <g filter="url(#pintura)">
+                  <path
+                    fill="currentColor"
+                    d="M34 30 C130 8 300 26 600 10 C624 12 630 40 624 64 C632 90 614 114 596 116 C400 128 200 110 40 126 C16 122 8 98 16 78 C4 60 12 38 34 30 Z"
+                  />
+                  {/* cerdas sueltas en los extremos */}
+                  <path fill="currentColor" d="M28 52 C14 50 4 54 -8 53 C4 58 14 59 28 60 Z" />
+                  <path fill="currentColor" d="M22 82 C10 82 2 86 -10 88 C4 91 14 90 24 92 Z" />
+                  <path fill="currentColor" d="M610 40 C624 38 636 42 648 40 C636 46 624 47 610 48 Z" />
+                  <path fill="currentColor" d="M614 88 C626 88 636 92 650 92 C638 97 626 96 612 98 Z" />
+                </g>
+                {/* vetas de pincel seco */}
+                <g stroke="#171310" strokeWidth="2.2" strokeLinecap="round" opacity="0.13">
+                  <path d="M44 44 C150 38 260 46 330 40" />
+                  <path d="M380 36 C470 40 540 34 600 38" />
+                  <path d="M30 70 C110 66 190 72 250 68" />
+                  <path d="M300 64 C400 70 500 62 610 68" />
+                  <path d="M54 98 C160 94 280 102 380 96" />
+                  <path d="M430 94 C500 98 560 92 598 96" />
                 </g>
               </svg>
               <span className="anim-transa transa font-impacto relative block px-[0.7em] py-[0.16em] text-[0.82em] leading-none tracking-wide whitespace-nowrap text-carbon uppercase">

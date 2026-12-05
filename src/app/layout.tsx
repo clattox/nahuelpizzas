@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Anton, Inter, Kaushan_Script, Playfair_Display } from "next/font/google";
+import { Anton, Inter, Playfair_Display } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
 const sans = Inter({
@@ -13,9 +14,11 @@ const display = Playfair_Display({
   variable: "--font-playfair",
 });
 
-const brush = Kaushan_Script({
+// Yellowtail (Astigmatic, licencia Apache 2.0), alojada localmente.
+const brush = localFont({
+  src: "../fonts/Yellowtail-Regular.ttf",
   weight: "400",
-  subsets: ["latin"],
+  display: "swap",
   variable: "--font-brush-src",
 });
 
