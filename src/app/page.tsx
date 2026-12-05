@@ -264,6 +264,19 @@ export default async function Home() {
               </a>
             ) : null}
           </div>
+
+          <div
+            className="animate-fade-up mx-auto mt-10 flex max-w-sm flex-col gap-2 text-[11px] font-bold tracking-[0.3em] text-calido/90 uppercase sm:text-xs"
+            style={{ animationDelay: "0.6s" }}
+          >
+            {["La calidad no se transa", "Desde 2017"].map((t) => (
+              <p key={t} className="flex items-center gap-3">
+                <span aria-hidden className="h-0.5 flex-1 bg-tomate" />
+                {t}
+                <span aria-hidden className="h-0.5 flex-1 bg-tomate" />
+              </p>
+            ))}
+          </div>
         </div>
 
         {/* La foto del hero es un panorama de 1672×348: se muestra a todo el ancho sin ampliarla */}
