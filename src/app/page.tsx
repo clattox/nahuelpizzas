@@ -330,37 +330,58 @@ export default async function Home() {
 
       {/* CARTA */}
       <section id="carta" className="bg-crema text-noche">
-        <div className="mx-auto max-w-5xl px-5 py-20 sm:py-24">
+        <div className="mx-auto max-w-5xl px-5 pt-20 pb-10 sm:pt-24 sm:pb-12">
           <Encabezado
             claro
             titulo="Nuestra Carta"
             texto="Pizzas clásicas y especiales, preparadas con ingredientes de calidad."
           />
 
-          {/* Fotografía editorial con las etiquetas de los ingredientes integradas: nunca se recorta.
-              Celular: versión vertical; desde tablet: panorámica de hasta 1600 px. */}
-          <Reveal className="mb-10">
-            <div className="overflow-hidden rounded-xl sm:hidden">
+        </div>
+
+        {/* Banda a todo el ancho, como el hero y el sushi. La imagen trae sus textos integrados,
+            por eso nunca se recorta: se muestra completa y sus bordes se funden con el fondo oscuro.
+            Celular: versión vertical; desde tablet: panorámica de hasta 1200 px. */}
+        <div className="bg-noche py-6 sm:py-14">
+          <Reveal>
+            <div
+              className="mx-auto sm:hidden"
+              style={{
+                maskImage: "linear-gradient(to bottom, transparent, black 5%, black 95%, transparent)",
+                WebkitMaskImage: "linear-gradient(to bottom, transparent, black 5%, black 95%, transparent)",
+              }}
+            >
               <Image
                 src={`${IMG}/12-carta-ingredientes-vertical.jpg`}
                 alt="Pizza Margarita desarmada en capas flotantes, con sus ingredientes señalados: aceite de oliva, albahaca fresca, mozzarella, salsa pomodoro y masa casera"
                 width={1122}
                 height={1402}
-                sizes="calc(100vw - 2.5rem)"
+                sizes="100vw"
                 className="h-auto w-full"
               />
             </div>
-            <div className="relative left-1/2 hidden w-[min(calc(100vw-2.5rem),1600px)] -translate-x-1/2 overflow-hidden rounded-2xl sm:block">
+            <div
+              className="mx-auto hidden w-full max-w-[1200px] sm:block"
+              style={{
+                maskImage: "linear-gradient(to right, transparent, black 2.5%, black 97.5%, transparent), linear-gradient(to bottom, transparent, black 6%, black 94%, transparent)",
+                WebkitMaskImage: "linear-gradient(to right, transparent, black 2.5%, black 97.5%, transparent), linear-gradient(to bottom, transparent, black 6%, black 94%, transparent)",
+                maskComposite: "intersect",
+                WebkitMaskComposite: "source-in",
+              }}
+            >
               <Image
                 src={`${IMG}/11-carta-ingredientes-capas.jpg`}
                 alt="Pizza Margarita desarmada en capas flotantes, con sus ingredientes señalados: aceite de oliva, albahaca fresca, mozzarella, salsa pomodoro y masa casera"
                 width={1774}
                 height={887}
-                sizes="(min-width: 1640px) 1600px, calc(100vw - 2.5rem)"
+                sizes="(min-width: 1200px) 1200px, 100vw"
                 className="h-auto w-full"
               />
             </div>
           </Reveal>
+        </div>
+
+        <div className="mx-auto max-w-5xl px-5 pt-10 pb-20 sm:pt-12 sm:pb-24">
 
           <CartaNav enlaces={pills.map(({ id, texto }) => ({ id, texto }))} />
 
