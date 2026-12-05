@@ -360,22 +360,33 @@ export default async function Home() {
               className="object-cover"
             />
           </div>
-          {/* Escritorio: altura parecida a la del sushi (~490 px). Por encima de 1464 px de ancho la
-              imagen deja de crecer (así no se recortan etiquetas) y sus bordes se funden con el fondo. */}
-          <div
-            className="relative mx-auto hidden aspect-[2.6/1] w-full max-w-[1464px] lg:block min-[1280px]:aspect-[3/1]"
-            style={{
-              maskImage: "linear-gradient(to right, transparent, black 4%, black 96%, transparent)",
-              WebkitMaskImage: "linear-gradient(to right, transparent, black 4%, black 96%, transparent)",
-            }}
-          >
-            <Image
-              src={`${IMG}/13-carta-ingredientes-panoramica.jpg`}
-              alt="Pizza Margarita desarmada en capas flotantes, con sus ingredientes señalados: aceite de oliva, albahaca fresca, mozzarella, salsa pomodoro y masa casera"
-              fill
-              sizes="(min-width: 1464px) 1464px, 100vw"
-              className="object-cover object-[45%_center] min-[1280px]:object-center"
-            />
+          {/* Escritorio: altura parecida a la del sushi (máx. 488 px). La imagen tiene sus textos en la
+              zona central, así que en pantallas angostas se recorta solo el fondo de los costados; en
+              pantallas anchas, el mismo fondo (desenfocado) completa los lados de borde a borde. */}
+          <div className="relative hidden h-[min(41.6vw,488px)] overflow-hidden lg:block">
+            <div aria-hidden className="absolute inset-0 flex">
+              <div className="relative w-1/2">
+                <Image src={`${IMG}/14a-borde-izq.jpg`} alt="" fill sizes="50vw" className="object-fill blur-md" />
+              </div>
+              <div className="relative w-1/2">
+                <Image src={`${IMG}/14b-borde-der.jpg`} alt="" fill sizes="50vw" className="object-fill blur-md" />
+              </div>
+            </div>
+            <div
+              className="absolute top-0 left-1/2 aspect-[3/1] h-full -translate-x-1/2"
+              style={{
+                maskImage: "linear-gradient(to right, transparent, black 14%, black 86%, transparent)",
+                WebkitMaskImage: "linear-gradient(to right, transparent, black 14%, black 86%, transparent)",
+              }}
+            >
+              <Image
+                src={`${IMG}/14-carta-ingredientes-ultra-ancha.jpg`}
+                alt="Pizza Margarita desarmada en capas flotantes, con sus ingredientes señalados: aceite de oliva, albahaca fresca, mozzarella, salsa pomodoro y masa casera"
+                fill
+                sizes="(min-width: 1464px) 1464px, 125vw"
+                className="object-cover"
+              />
+            </div>
           </div>
         </Reveal>
 
