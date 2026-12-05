@@ -2,6 +2,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
+  // Keystatic (modo GitHub) redirige el panel a 127.0.0.1 en desarrollo; Next lo
+  // bloquea por defecto y la página queda en blanco. Solo afecta a `npm run dev`.
+  allowedDevOrigins: ["127.0.0.1"],
   cacheComponents: true,
   // La carta se lee de src/content en tiempo de ejecución (Keystatic reader):
   // se incluyen esos archivos en el servidor para que la página, al regenerarse, conserve los datos.
