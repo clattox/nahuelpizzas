@@ -44,7 +44,7 @@ export default config({
         ingredientes: fields.text({ label: 'Ingredientes', multiline: true }),
         foto: fields.image({
           label: 'Foto oficial (opcional)',
-          description: 'Foto real de esta pizza. Si se deja vacía, la tarjeta muestra el logo.',
+          description: 'Foto real de esta pizza. Si se deja vacía, la tarjeta muestra un gráfico discreto.',
           directory: 'public/images/productos',
           publicPath: '/images/productos/',
         }),
@@ -62,7 +62,7 @@ export default config({
         ingredientes: fields.text({ label: 'Ingredientes', multiline: true }),
         foto: fields.image({
           label: 'Foto oficial (opcional)',
-          description: 'Foto real de esta pizza. Si se deja vacía, la tarjeta muestra el logo.',
+          description: 'Foto real de esta pizza. Si se deja vacía, la tarjeta muestra un gráfico discreto.',
           directory: 'public/images/productos',
           publicPath: '/images/productos/',
         }),
