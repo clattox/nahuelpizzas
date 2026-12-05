@@ -3,6 +3,11 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
+  // La carta se lee de src/content en tiempo de ejecución (Keystatic reader):
+  // se incluyen esos archivos en el servidor para que la página, al regenerarse, conserve los datos.
+  outputFileTracingIncludes: {
+    "/": ["./src/content/**/*", "./keystatic.config.ts"],
+  },
   partialPrefetching: true,
   turbopack: {
     rules: {
