@@ -2,3 +2,4 @@ nombre: "Margarita"
 orden: 12
 ingredientes: "Tomates, mozzarella, albahaca fresca, aceite de oliva."
 activo: true
+foto: "/images/productos/margarita/foto.webp"
