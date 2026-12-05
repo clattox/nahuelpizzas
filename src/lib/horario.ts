@@ -59,9 +59,9 @@ export function estadoAhora(tramos: Tramo[], dia: number, min: number): Estado {
   // Tramos de hoy (ahora) y de ayer que cruzan la medianoche (ahora + 1440).
   for (const t of tramos) {
     if (t.dias.includes(dia) && min >= t.abre && min < fin(t))
-      return { abierto: true, texto: `¡Estamos abiertos! Cerramos a las ${hhmm(fin(t))} h` };
+      return { abierto: true, texto: `¡Estamos atendiendo! Cerramos a las ${hhmm(fin(t))} h` };
     if (t.dias.includes((dia + 6) % 7) && min + 1440 < fin(t))
-      return { abierto: true, texto: `¡Estamos abiertos! Cerramos a las ${hhmm(fin(t))} h` };
+      return { abierto: true, texto: `¡Estamos atendiendo! Cerramos a las ${hhmm(fin(t))} h` };
   }
   for (let i = 0; i < 8; i++) {
     const d = (dia + i) % 7;
