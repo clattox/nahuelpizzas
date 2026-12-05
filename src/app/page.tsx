@@ -1,6 +1,6 @@
 import Image from "next/image";
+import Navbar from "@/components/Navbar";
 import Reveal from "@/components/Reveal";
-import SectionNav from "@/components/SectionNav";
 import { getCarta, type Item } from "@/lib/carta";
 
 const clp = new Intl.NumberFormat("es-CL", {
@@ -25,7 +25,25 @@ const CATEGORIAS_SUSHI = [
   { valor: "especiales", titulo: "Especiales" },
 ];
 
-const CINTA = ["Masa casera", "A la piedra", "Salsa pomodoro", "Queso mozzarella"];
+const CARACTERISTICAS = [
+  {
+    titulo: "Masa casera",
+    texto: "Elaboración propia",
+    icono: "M3 11h18a9 9 0 0 1-18 0Zm4 0a5 5 0 0 1 10 0",
+  },
+  {
+    titulo: "Horno a la piedra",
+    texto: "Sabor auténtico",
+    icono: "M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9Z",
+  },
+  {
+    titulo: "La calidad no se transa",
+    texto: "Desde 2017",
+    icono: "m12 3 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9Z",
+  },
+];
+
+const IMG = "/images/nahuel";
 
 function formatearTelefono(t: string) {
   const limpio = t.replace(/\s+/g, "");
@@ -33,19 +51,30 @@ function formatearTelefono(t: string) {
   return m ? `+56 ${m[1]} ${m[2]} ${m[3]}` : t;
 }
 
-function Encabezado({ n, eyebrow, titulo }: { n: string; eyebrow: string; titulo: string }) {
+function Encabezado({
+  eyebrow,
+  titulo,
+  texto,
+  claro = false,
+}: {
+  eyebrow: string;
+  titulo: string;
+  texto?: string;
+  claro?: boolean;
+}) {
   return (
-    <Reveal className="mb-8 flex items-end gap-5">
-      <div>
-        <p className="text-xs font-semibold tracking-[0.3em] text-ambar uppercase">
-          {n} — {eyebrow}
-        </p>
-        <h2 className="font-script mt-1 text-5xl text-crema sm:text-6xl">{titulo}</h2>
-      </div>
-      <span
-        aria-hidden
-        className="mb-3 hidden h-px flex-1 bg-gradient-to-r from-ambar/50 to-transparent sm:block"
-      />
+    <Reveal className="mb-10 max-w-2xl">
+      <p
+        className={`text-xs font-bold tracking-[0.3em] uppercase ${claro ? "text-tomate-txt" : "text-tomate"}`}
+      >
+        {eyebrow}
+      </p>
+      <h2 className="font-display mt-2 text-4xl leading-tight font-bold text-balance sm:text-5xl">
+        {titulo}
+      </h2>
+      {texto ? (
+        <p className={`mt-3 text-base sm:text-lg ${claro ? "text-tinta" : "text-humo"}`}>{texto}</p>
+      ) : null}
     </Reveal>
   );
 }
@@ -61,18 +90,16 @@ function TablaTamanos({
 }) {
   return (
     <div
-      className={`relative overflow-hidden rounded-3xl p-5 ${
-        destacada
-          ? "bg-gradient-to-br from-ambar to-brasa text-noche shadow-[0_20px_60px_-20px_rgba(232,86,30,.7)]"
-          : "border border-white/10 bg-white/[.04] backdrop-blur"
+      className={`rounded-2xl p-5 ${
+        destacada ? "bg-tomate text-calido shadow-lg shadow-tomate/25" : "border border-noche/10 bg-calido"
       }`}
     >
-      <p className="font-nombre text-sm font-bold tracking-[0.2em] uppercase">{titulo}</p>
+      <p className="text-xs font-bold tracking-[0.2em] uppercase">{titulo}</p>
       <dl className="mt-4 grid grid-cols-3 gap-2 text-center">
         {filas.map((f) => (
           <div key={f.etiqueta}>
-            <dt className="text-[11px] tracking-widest uppercase opacity-70">{f.etiqueta}</dt>
-            <dd className="font-nombre mt-1 text-xl font-bold tabular-nums sm:text-2xl">
+            <dt className="text-[11px] tracking-widest uppercase opacity-75">{f.etiqueta}</dt>
+            <dd className="font-display mt-1 text-xl font-bold tabular-nums sm:text-2xl">
               {clp.format(f.precio)}
             </dd>
           </div>
@@ -82,36 +109,40 @@ function TablaTamanos({
   );
 }
 
-function PizzaCard({ item, n, premium }: { item: Item; n: number; premium: boolean }) {
+function PizzaCard({ item, n, whatsapp }: { item: Item; n: number; whatsapp: (m: string) => string }) {
   return (
     <li>
       <Reveal delay={(n % 2) * 90} className="h-full">
-        <article
-          className={`group relative h-full overflow-hidden rounded-2xl border bg-white/[.03] p-5 transition duration-300 hover:-translate-y-1 hover:bg-white/[.07] hover:shadow-[0_18px_50px_-20px_rgba(245,166,35,.45)] ${
-            premium ? "border-ambar/25 hover:border-ambar/70" : "border-white/10 hover:border-ambar/50"
-          }`}
-        >
-          <span
-            aria-hidden
-            className="font-nombre absolute top-2 right-4 text-6xl font-bold text-white/[.05] transition-colors duration-300 group-hover:text-ambar/25"
-          >
-            {String(n).padStart(2, "0")}
-          </span>
-          <h4 className="font-nombre bg-gradient-to-r from-ambar to-brasa bg-clip-text text-xl font-bold tracking-wide text-transparent uppercase">
-            {item.nombre}
-          </h4>
-          <p className="mt-2 pr-8 text-[15px] leading-relaxed text-humo">{item.ingredientes}</p>
+        <article className="flex h-full flex-col rounded-2xl border border-noche/10 bg-calido p-5 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-noche/10">
+          <h4 className="font-display text-xl font-bold text-noche">{item.nombre}</h4>
+          <p className="mt-2 flex-1 text-[15px] leading-relaxed text-tinta">{item.ingredientes}</p>
+          {whatsapp("") ? (
+            <a
+              href={whatsapp(`Hola, quiero consultar por la pizza ${item.nombre}.`)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-tomate-txt underline-offset-4 hover:underline"
+            >
+              Consultar por WhatsApp <span aria-hidden>→</span>
+            </a>
+          ) : null}
         </article>
       </Reveal>
     </li>
   );
 }
 
-function ListaPizzas({ items, premium }: { items: Item[]; premium: boolean }) {
+function ListaPizzas({
+  items,
+  whatsapp,
+}: {
+  items: Item[];
+  whatsapp: (m: string) => string;
+}) {
   return (
     <ul className="grid gap-4 sm:grid-cols-2">
       {items.map((p, i) => (
-        <PizzaCard key={p.slug} item={p} n={i + 1} premium={premium} />
+        <PizzaCard key={p.slug} item={p} n={i} whatsapp={whatsapp} />
       ))}
     </ul>
   );
@@ -122,10 +153,10 @@ function Fila({ item }: { item: Item }) {
     <li className="flex items-baseline gap-3 py-2.5">
       <span className="min-w-0">
         {item.nombre}
-        {item.detalle ? <span className="block text-sm text-humo">{item.detalle}</span> : null}
+        {item.detalle ? <span className="block text-sm text-tinta">{item.detalle}</span> : null}
       </span>
-      <span aria-hidden className="mb-1 min-w-4 flex-1 border-b border-dotted border-white/20" />
-      <span className="font-semibold text-ambar tabular-nums">{clp.format(item.precio)}</span>
+      <span aria-hidden className="mb-1 min-w-4 flex-1 border-b border-dotted border-noche/25" />
+      <span className="font-bold text-tomate-txt tabular-nums">{clp.format(item.precio)}</span>
     </li>
   );
 }
@@ -142,19 +173,19 @@ function Tarjeta({
   return (
     <section id={id}>
       <Reveal className="h-full">
-        <div className="h-full rounded-3xl border border-white/10 bg-white/[.04] p-6 backdrop-blur">
-          <h3 className="font-script text-3xl text-ambar">{titulo}</h3>
-          <ul className="mt-2 divide-y divide-white/[.07]">{children}</ul>
+        <div className="h-full rounded-2xl border border-noche/10 bg-calido p-6">
+          <h3 className="font-display text-2xl font-bold">{titulo}</h3>
+          <ul className="mt-2 divide-y divide-noche/10">{children}</ul>
         </div>
       </Reveal>
     </section>
   );
 }
 
-function IconoTelefono() {
+function IconoChat({ className = "size-5" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className="size-5" aria-hidden>
-      <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" />
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden>
+      <path d="M5 3h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9.5L5 21v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" />
     </svg>
   );
 }
@@ -164,334 +195,480 @@ export default async function Home() {
     await getCarta();
 
   const hayPizzas = clasicas.length + premium.length > 0;
-  const enlaces = [
-    { id: "pizzas", texto: "Pizzas", visible: hayPizzas },
-    { id: "completos", texto: "Completos", visible: completos.length > 0 },
-    { id: "papas", texto: "Papas", visible: papas.length > 0 },
-    { id: "bebidas", texto: "Bebidas", visible: bebidas.length > 0 },
-    { id: "sushi", texto: "Sushi", visible: sushi.length > 0 },
-  ]
-    .filter((e) => e.visible)
-    .map(({ id, texto }) => ({ id, texto }));
-
   const tel = config?.telefono?.replace(/\s+/g, "") ?? "";
+  const digitos = tel.replace(/\D/g, "");
   const instagram = config?.instagram?.replace(/^@/, "") ?? "";
-  const dosCategoriasBebida = CATEGORIAS_BEBIDAS.map((c) => ({
+
+  // Enlace de WhatsApp con mensaje inicial. Sin número, no se muestra ninguno.
+  const whatsapp = (mensaje: string) =>
+    digitos
+      ? `https://wa.me/${digitos}${mensaje ? `?text=${encodeURIComponent(mensaje)}` : ""}`
+      : "";
+  const waPedido = whatsapp("Hola, quiero hacer un pedido en Nahuel Pizzas.");
+
+  const categoriasBebida = CATEGORIAS_BEBIDAS.map((c) => ({
     ...c,
     items: bebidas.filter((b) => b.categoria === c.valor),
   })).filter((c) => c.items.length > 0);
 
-  let numeroSeccion = 0;
-  const num = () => String(++numeroSeccion).padStart(2, "0");
+  const pills = [
+    { id: "pizzas", texto: "Pizzas", visible: hayPizzas },
+    { id: "completos", texto: "Completos", visible: completos.length > 0 },
+    { id: "papas", texto: "Papas", visible: papas.length > 0 },
+    { id: "bebidas", texto: "Bebidas", visible: bebidas.length > 0 },
+  ].filter((p) => p.visible);
 
   return (
     <>
+      <Navbar whatsapp={waPedido} />
+
       {/* HERO */}
-      <header className="relative isolate flex min-h-svh flex-col items-center justify-center overflow-hidden px-6 py-20 text-center">
-        <Image
-          src="/images/hero-pizza.webp"
-          alt="Pizza a la piedra con champiñones, aceitunas negras, pimentón y brócoli"
-          fill
-          priority
-          sizes="100vw"
-          className="-z-20 animate-ken-burns object-cover"
-        />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-noche/50 via-noche/15 to-noche" />
-        <div className="absolute inset-0 -z-10 bg-[radial-gradient(70%_55%_at_50%_42%,transparent,rgba(11,11,12,.5))]" />
-
-        <h1 className="sr-only">Nahuel Pizzas</h1>
-
-        <div className="animate-fade-up relative" style={{ animationDelay: "0.1s" }}>
-          <div aria-hidden className="absolute -inset-8 rounded-full bg-ambar/25 blur-3xl" />
-          <Image
-            src="/images/logo-nahuel.webp"
-            alt="Logo de Nahuel Pizzas, desde 2017: la calidad no se transa"
-            width={260}
-            height={260}
-            priority
-            className="relative size-56 rounded-full ring-2 ring-ambar/70 shadow-[0_0_70px_-10px_rgba(245,166,35,.6)] sm:size-72"
-          />
-        </div>
-
-        <p
-          className="animate-fade-up mt-8 text-xs font-semibold tracking-[0.35em] text-ambar uppercase [text-shadow:0_2px_14px_rgba(0,0,0,.85)]"
-          style={{ animationDelay: "0.35s" }}
-        >
-          Pizzería artesanal · Cañete
-        </p>
-        <p
-          className="animate-fade-up mt-3 max-w-md text-base text-crema sm:text-lg [text-shadow:0_2px_16px_rgba(0,0,0,.85)]"
-          style={{ animationDelay: "0.5s" }}
-        >
-          Masa casera, a la piedra, con salsa pomodoro y queso mozzarella.
-        </p>
-
-        <div
-          className="animate-fade-up mt-9 flex flex-wrap items-center justify-center gap-3"
-          style={{ animationDelay: "0.65s" }}
-        >
-          <a
-            href="#pizzas"
-            className="rounded-full bg-gradient-to-r from-ambar to-brasa px-7 py-3 text-sm font-bold tracking-wide text-noche shadow-[0_10px_40px_-10px_rgba(232,86,30,.8)] transition hover:scale-105 hover:shadow-[0_14px_50px_-8px_rgba(245,166,35,.9)]"
+      <section id="inicio" className="relative bg-noche">
+        <div className="mx-auto max-w-6xl px-5 pt-14 pb-10 text-center sm:pt-20 sm:pb-14 lg:pt-24">
+          <p
+            className="animate-fade-up text-xs font-bold tracking-[0.35em] text-tomate uppercase"
+            style={{ animationDelay: "0.05s" }}
           >
-            Ver la carta
-          </a>
-          {tel ? (
+            Pizzería artesanal · Cañete
+          </p>
+          <h1
+            className="animate-fade-up font-display mx-auto mt-4 max-w-3xl text-5xl leading-[1.05] font-bold text-balance text-calido sm:text-6xl lg:text-7xl"
+            style={{ animationDelay: "0.15s" }}
+          >
+            Pizzas a la piedra, como deben ser.
+          </h1>
+          <p
+            className="animate-fade-up mx-auto mt-5 max-w-xl text-base text-calido/80 sm:text-lg"
+            style={{ animationDelay: "0.3s" }}
+          >
+            Masa casera, salsa pomodoro y mozzarella de verdadera calidad.
+          </p>
+          <div
+            className="animate-fade-up mt-8 flex flex-wrap items-center justify-center gap-3"
+            style={{ animationDelay: "0.45s" }}
+          >
             <a
-              href={`tel:${tel}`}
-              className="rounded-full border border-white/30 px-7 py-3 text-sm font-semibold tracking-wide text-crema backdrop-blur transition hover:border-ambar hover:text-ambar"
+              href="#carta"
+              className="rounded-full bg-tomate px-7 py-3.5 text-sm font-bold text-calido transition hover:bg-tomate-osc"
             >
-              Llamar
+              Ver nuestra carta
             </a>
-          ) : null}
+            {waPedido ? (
+              <a
+                href={waPedido}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full border border-calido/30 px-7 py-3.5 text-sm font-semibold text-calido transition hover:border-calido hover:bg-calido/10"
+              >
+                Hacer un pedido
+              </a>
+            ) : null}
+          </div>
         </div>
 
-        <a
-          href="#pizzas"
-          aria-label="Ir a la carta"
-          className="animate-float absolute bottom-6 text-crema/60 transition hover:text-ambar"
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="size-7" aria-hidden>
-            <path d="m6 9 6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </a>
-      </header>
+        {/* La foto del hero es un panorama de 1672×348: se muestra a todo el ancho sin ampliarla */}
+        <div className="relative h-56 w-full sm:h-72 lg:h-[26rem]">
+          <Image
+            src={`${IMG}/01-hero-pizza.jpg`}
+            alt="Porción de pizza a la piedra levantada con queso mozzarella derretido frente al horno"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-[68%_40%]"
+          />
+          <div aria-hidden className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-noche to-transparent" />
+        </div>
+      </section>
 
-      {/* CINTA */}
-      <div aria-hidden className="overflow-hidden bg-gradient-to-r from-ambar to-brasa py-3 text-noche">
-        <div className="animate-marquee font-nombre flex w-max gap-10 text-sm font-bold tracking-[0.25em] whitespace-nowrap uppercase">
-          {[0, 1, 2, 3].flatMap((rep) =>
-            CINTA.map((t) => (
-              <span key={`${rep}-${t}`} className="flex items-center gap-10">
-                {t}
-                <span>✦</span>
+      {/* CARACTERÍSTICAS */}
+      <section aria-label="Lo que nos distingue" className="bg-carbon">
+        <ul className="mx-auto grid max-w-6xl gap-px px-5 py-10 sm:grid-cols-3 sm:gap-8 sm:py-12">
+          {CARACTERISTICAS.map((c) => (
+            <li key={c.titulo} className="flex items-center gap-4 py-3 sm:flex-col sm:text-center">
+              <span className="grid size-14 shrink-0 place-items-center rounded-full bg-tomate/15 text-tomate">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinejoin="round"
+                  strokeLinecap="round"
+                  className="size-7"
+                  aria-hidden
+                >
+                  <path d={c.icono} />
+                </svg>
               </span>
-            )),
+              <div>
+                <p className="font-display text-lg font-bold">{c.titulo}</p>
+                <p className="text-sm text-humo">{c.texto}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* CARTA */}
+      <section id="carta" className="bg-crema text-noche">
+        <div className="mx-auto max-w-5xl px-5 py-20 sm:py-24">
+          <Encabezado
+            claro
+            eyebrow="Pizzas a la piedra"
+            titulo="Nuestra Carta"
+            texto="Pizzas clásicas y especiales, preparadas con ingredientes de calidad."
+          />
+
+          <Reveal className="mb-3 grid grid-cols-3 gap-2 sm:gap-4">
+            {[
+              { src: "02-pizza-clasica.jpg", alt: "Pizza con pepperoni y aceitunas negras" },
+              { src: "03-pizza-serrano.jpg", alt: "Pizza con jamón serrano y rúcula" },
+              { src: "04-pizza-champinones.jpg", alt: "Pizza con champiñones" },
+            ].map((f) => (
+              <div key={f.src} className="relative aspect-[4/5] overflow-hidden rounded-xl sm:aspect-[16/11]">
+                <Image
+                  src={`${IMG}/${f.src}`}
+                  alt={f.alt}
+                  fill
+                  sizes="(min-width: 1024px) 300px, 33vw"
+                  className="scale-[1.04] object-cover transition duration-500 hover:scale-110"
+                />
+              </div>
+            ))}
+          </Reveal>
+          <p className="mb-10 text-xs text-tinta">Fotografías referenciales.</p>
+
+          {pills.length > 0 && (
+            <ul className="mb-12 flex flex-wrap gap-2">
+              {pills.map((p) => (
+                <li key={p.id}>
+                  <a
+                    href={`#${p.id}`}
+                    className="block rounded-full border border-noche/20 px-4 py-1.5 text-sm font-medium transition hover:border-tomate hover:text-tomate-txt"
+                  >
+                    {p.texto}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {/* PIZZAS */}
+          {hayPizzas && (
+            <div id="pizzas" className="scroll-mt-20">
+              {clasicas.length > 0 && (
+                <div>
+                  <Reveal>
+                    <h3 className="font-display mb-4 text-2xl font-bold">Clásicas</h3>
+                  </Reveal>
+                  {precios && (
+                    <Reveal className="mb-6 grid gap-4 sm:grid-cols-2">
+                      <TablaTamanos
+                        titulo="Precio"
+                        filas={[
+                          { etiqueta: "Normal", precio: precios.clasicas_normal ?? 0 },
+                          { etiqueta: "Familiar", precio: precios.clasicas_familiar ?? 0 },
+                          { etiqueta: "XL", precio: precios.clasicas_xl ?? 0 },
+                        ]}
+                      />
+                      <TablaTamanos
+                        destacada
+                        titulo="Promoción 2x"
+                        filas={[
+                          { etiqueta: "Normal", precio: precios.clasicas_promo_normal ?? 0 },
+                          { etiqueta: "Familiar", precio: precios.clasicas_promo_familiar ?? 0 },
+                          { etiqueta: "XL", precio: precios.clasicas_promo_xl ?? 0 },
+                        ]}
+                      />
+                    </Reveal>
+                  )}
+                  <ListaPizzas items={clasicas} whatsapp={whatsapp} />
+                </div>
+              )}
+
+              {premium.length > 0 && (
+                <div className="mt-14">
+                  <Reveal>
+                    <h3 className="font-display mb-4 text-2xl font-bold">Premium</h3>
+                  </Reveal>
+                  {precios && (
+                    <Reveal className="mb-6 max-w-md">
+                      <TablaTamanos
+                        titulo="Precio"
+                        filas={[
+                          { etiqueta: "Normal", precio: precios.premium_normal ?? 0 },
+                          { etiqueta: "Familiar", precio: precios.premium_familiar ?? 0 },
+                          { etiqueta: "XL", precio: precios.premium_xl ?? 0 },
+                        ]}
+                      />
+                    </Reveal>
+                  )}
+                  <ListaPizzas items={premium} whatsapp={whatsapp} />
+                </div>
+              )}
+
+              {(completos.length > 0 || papas.length > 0 || bebidas.length > 0) && (
+                <div className="mt-12 text-center">
+                  <a
+                    href="#completos"
+                    className="inline-block rounded-full bg-noche px-7 py-3.5 text-sm font-bold text-calido transition hover:bg-tomate"
+                  >
+                    Ver carta completa
+                  </a>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* COMPLETOS + PAPAS */}
+          {(completos.length > 0 || papas.length > 0) && (
+            <div className="mt-20 grid gap-6 md:grid-cols-2">
+              {completos.length > 0 && (
+                <Tarjeta id="completos" titulo="Completos">
+                  {completos.map((i) => (
+                    <Fila key={i.slug} item={i} />
+                  ))}
+                </Tarjeta>
+              )}
+              {papas.length > 0 && (
+                <Tarjeta id="papas" titulo="Papas Fritas">
+                  {papas.map((i) => (
+                    <Fila key={i.slug} item={i} />
+                  ))}
+                </Tarjeta>
+              )}
+            </div>
+          )}
+
+          {/* BEBIDAS */}
+          {bebidas.length > 0 && (
+            <section id="bebidas" className="mt-20">
+              <Reveal className="mb-6">
+                <h3 className="font-display text-3xl font-bold">Bebidas</h3>
+              </Reveal>
+              <div className="grid gap-6 lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)]">
+                <Reveal className="lg:sticky lg:top-24 lg:self-start">
+                  <div className="relative aspect-[16/10] overflow-hidden rounded-2xl lg:aspect-[4/5]">
+                    <Image
+                      src="/images/cocteleria.webp"
+                      alt="Cóctel de naranja con hielo y cítricos"
+                      fill
+                      sizes="(min-width: 1024px) 340px, 90vw"
+                      className="object-cover object-center"
+                    />
+                  </div>
+                </Reveal>
+                <div className="grid gap-6">
+                  {categoriasBebida.map((c) => (
+                    <Reveal key={c.valor}>
+                      <div className="rounded-2xl border border-noche/10 bg-calido p-6">
+                        <h4 className="font-display text-xl font-bold">{c.titulo}</h4>
+                        <ul className="mt-2 divide-y divide-noche/10">
+                          {c.items.map((i) => (
+                            <Fila key={i.slug} item={i} />
+                          ))}
+                        </ul>
+                      </div>
+                    </Reveal>
+                  ))}
+                </div>
+              </div>
+            </section>
           )}
         </div>
-      </div>
+      </section>
 
-      <SectionNav enlaces={enlaces} />
-
-      <main className="mx-auto max-w-4xl px-5 pb-24">
-        {/* PIZZAS */}
-        {hayPizzas && (
-          <section id="pizzas" className="pt-16">
-            <Encabezado n={num()} eyebrow="A la piedra" titulo="Pizzas" />
-
-            {clasicas.length > 0 && (
-              <div>
-                <Reveal>
-                  <h3 className="font-nombre mb-4 text-lg font-bold tracking-[0.25em] text-crema uppercase">
-                    Clásicas
-                  </h3>
+      {/* SUSHI: "Próximamente" hasta que existan productos cargados en Keystatic */}
+      <section id="sushi" className="relative isolate overflow-hidden bg-noche">
+        <Image
+          src={`${IMG}/05-sushi-proximamente.jpg`}
+          alt=""
+          fill
+          sizes="100vw"
+          className="-z-20 object-cover object-[60%_50%]"
+        />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-noche via-noche/80 to-noche/20 max-sm:bg-noche/70" />
+        <div className="mx-auto max-w-5xl px-5 py-24 sm:py-32">
+          {sushi.length === 0 ? (
+            <Reveal className="max-w-md">
+              <p className="inline-block -rotate-2 rounded-sm bg-tomate px-4 py-1.5 text-sm font-bold tracking-[0.2em] text-calido uppercase">
+                Próximamente
+              </p>
+              <h2 className="font-display mt-4 text-6xl font-bold text-calido sm:text-7xl">Sushi</h2>
+              <p className="mt-4 text-lg text-calido/85">
+                Estamos preparando una nueva experiencia para sorprenderte.
+              </p>
+              <p className="mt-6 text-xs text-calido/60">Imagen ilustrativa y provisional.</p>
+            </Reveal>
+          ) : (
+            <Reveal className="max-w-md">
+              <p className="text-xs font-bold tracking-[0.3em] text-tomate uppercase">Carta de sushi</p>
+              <h2 className="font-display mt-2 text-6xl font-bold text-calido sm:text-7xl">Sushi</h2>
+            </Reveal>
+          )}
+        </div>
+        {sushi.length > 0 && (
+          <div className="mx-auto grid max-w-5xl gap-6 px-5 pb-24">
+            {CATEGORIAS_SUSHI.map((c) => {
+              const items = sushi.filter((s) => s.categoria === c.valor);
+              if (items.length === 0) return null;
+              return (
+                <Reveal key={c.valor}>
+                  <div className="rounded-2xl border border-white/10 bg-noche/80 p-6 backdrop-blur">
+                    <h3 className="font-display text-2xl font-bold">{c.titulo}</h3>
+                    <ul className="mt-2 divide-y divide-white/10">
+                      {items.map((s) => (
+                        <li key={s.slug} className="flex items-baseline justify-between gap-4 py-3">
+                          <span>
+                            <span className="font-bold">{s.nombre}</span>
+                            {s.ingredientes ? (
+                              <span className="block text-sm leading-snug text-humo">{s.ingredientes}</span>
+                            ) : null}
+                          </span>
+                          <span className="font-bold text-tomate tabular-nums">{clp.format(s.precio)}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </Reveal>
-                {precios && (
-                  <Reveal className="mb-6 grid gap-4 sm:grid-cols-2">
-                    <TablaTamanos
-                      titulo="Precio"
-                      filas={[
-                        { etiqueta: "Normal", precio: precios.clasicas_normal ?? 0 },
-                        { etiqueta: "Familiar", precio: precios.clasicas_familiar ?? 0 },
-                        { etiqueta: "XL", precio: precios.clasicas_xl ?? 0 },
-                      ]}
-                    />
-                    <TablaTamanos
-                      destacada
-                      titulo="Promoción 2x"
-                      filas={[
-                        { etiqueta: "Normal", precio: precios.clasicas_promo_normal ?? 0 },
-                        { etiqueta: "Familiar", precio: precios.clasicas_promo_familiar ?? 0 },
-                        { etiqueta: "XL", precio: precios.clasicas_promo_xl ?? 0 },
-                      ]}
-                    />
-                  </Reveal>
-                )}
-                <ListaPizzas items={clasicas} premium={false} />
-              </div>
-            )}
-
-            {premium.length > 0 && (
-              <div className="mt-14">
-                <Reveal>
-                  <h3 className="font-nombre mb-4 text-lg font-bold tracking-[0.25em] text-crema uppercase">
-                    Premium <span className="text-ambar">✦</span>
-                  </h3>
-                </Reveal>
-                {precios && (
-                  <Reveal className="mb-6 max-w-md">
-                    <TablaTamanos
-                      titulo="Precio"
-                      filas={[
-                        { etiqueta: "Normal", precio: precios.premium_normal ?? 0 },
-                        { etiqueta: "Familiar", precio: precios.premium_familiar ?? 0 },
-                        { etiqueta: "XL", precio: precios.premium_xl ?? 0 },
-                      ]}
-                    />
-                  </Reveal>
-                )}
-                <ListaPizzas items={premium} premium />
-              </div>
-            )}
-          </section>
-        )}
-
-        {/* COMPLETOS + PAPAS */}
-        {(completos.length > 0 || papas.length > 0) && (
-          <div className="mt-24 grid gap-6 md:grid-cols-2">
-            {completos.length > 0 && (
-              <Tarjeta id="completos" titulo="Completos">
-                {completos.map((i) => (
-                  <Fila key={i.slug} item={i} />
-                ))}
-              </Tarjeta>
-            )}
-            {papas.length > 0 && (
-              <Tarjeta id="papas" titulo="Papas Fritas">
-                {papas.map((i) => (
-                  <Fila key={i.slug} item={i} />
-                ))}
-              </Tarjeta>
-            )}
+              );
+            })}
           </div>
         )}
+      </section>
 
-        {/* BEBIDAS */}
-        {bebidas.length > 0 && (
-          <section id="bebidas" className="pt-24">
-            <Encabezado n={num()} eyebrow="Para acompañar" titulo="Bebidas" />
-            <div className="grid gap-6 lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)]">
-              <Reveal className="lg:sticky lg:top-24 lg:self-start">
-                <div className="relative aspect-[16/10] overflow-hidden rounded-3xl border border-white/10 lg:aspect-[4/5]">
-                  <Image
-                    src="/images/cocteleria.webp"
-                    alt="Cóctel de naranja con hielo y cítricos"
-                    fill
-                    sizes="(min-width: 1024px) 340px, 90vw"
-                    className="object-cover object-center transition duration-700 hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-noche/70 via-transparent to-transparent" />
-                </div>
-              </Reveal>
-              <div className="grid gap-6">
-                {dosCategoriasBebida.map((c) => (
-                  <Reveal key={c.valor}>
-                    <div className="rounded-3xl border border-white/10 bg-white/[.04] p-6 backdrop-blur">
-                      <h3 className="font-script text-3xl text-ambar">{c.titulo}</h3>
-                      <ul className="mt-2 divide-y divide-white/[.07]">
-                        {c.items.map((i) => (
-                          <Fila key={i.slug} item={i} />
-                        ))}
-                      </ul>
-                    </div>
-                  </Reveal>
-                ))}
-              </div>
+      {/* NOSOTROS */}
+      <section id="nosotros" className="bg-carbon">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-20 sm:py-24 lg:grid-cols-2 lg:gap-16">
+          <Reveal>
+            <div className="relative aspect-[5/4] overflow-hidden rounded-2xl">
+              <Image
+                src={`${IMG}/06-preparacion-masa.jpg`}
+                alt="Manos amasando la masa de pizza sobre una mesa con harina"
+                fill
+                sizes="(min-width: 1024px) 560px, 100vw"
+                className="scale-[1.05] object-cover"
+              />
             </div>
-          </section>
-        )}
+          </Reveal>
+          <Reveal delay={120}>
+            <p className="text-xs font-bold tracking-[0.3em] text-tomate uppercase">Desde 2017</p>
+            <h2 className="font-display mt-2 text-4xl leading-tight font-bold text-balance sm:text-5xl">
+              Pizzería artesanal en Cañete
+            </h2>
+            <p className="mt-5 max-w-lg text-lg leading-relaxed text-calido/80">
+              Un proyecto que nació con una idea simple: hacer pizzas de calidad, con buenos
+              ingredientes y el mismo compromiso de siempre.
+            </p>
+          </Reveal>
+        </div>
+      </section>
 
-        {/* SUSHI (aparece cuando se carguen productos) */}
-        {sushi.length > 0 && (
-          <section id="sushi" className="pt-24">
-            <Encabezado n={num()} eyebrow="Carta de sushi" titulo="Sushi" />
-            <div className="grid gap-6">
-              {CATEGORIAS_SUSHI.map((c) => {
-                const items = sushi.filter((s) => s.categoria === c.valor);
-                if (items.length === 0) return null;
-                return (
-                  <Reveal key={c.valor}>
-                    <div className="rounded-3xl border border-white/10 bg-white/[.04] p-6 backdrop-blur">
-                      <h3 className="font-script text-3xl text-ambar">{c.titulo}</h3>
-                      <ul className="mt-2 divide-y divide-white/[.07]">
-                        {items.map((s) => (
-                          <li key={s.slug} className="flex items-baseline justify-between gap-4 py-3">
-                            <span>
-                              <span className="font-nombre font-bold text-crema">{s.nombre}</span>
-                              {s.ingredientes ? (
-                                <span className="block text-sm leading-snug text-humo">
-                                  {s.ingredientes}
-                                </span>
-                              ) : null}
-                            </span>
-                            <span className="font-semibold text-ambar tabular-nums">
-                              {clp.format(s.precio)}
-                            </span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </Reveal>
-                );
-              })}
-            </div>
-          </section>
-        )}
-      </main>
+      {/* CTA DE PEDIDOS */}
+      {waPedido ? (
+        <section aria-labelledby="cta-pedido" className="bg-tomate text-calido">
+          <div className="mx-auto max-w-3xl px-5 py-16 text-center sm:py-20">
+            <h2 id="cta-pedido" className="font-display text-4xl font-bold text-balance sm:text-5xl">
+              ¿Quieres hacer un pedido?
+            </h2>
+            <p className="mt-3 text-lg text-calido/90">
+              Escríbenos por WhatsApp y te atendemos al instante.
+            </p>
+            <a
+              href={waPedido}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-8 inline-flex items-center gap-2 rounded-full bg-wa px-8 py-4 text-base font-bold text-noche shadow-lg shadow-noche/20 transition hover:scale-105 hover:bg-wa-osc"
+            >
+              <IconoChat />
+              Pedir por WhatsApp
+            </a>
+          </div>
+        </section>
+      ) : null}
 
       {/* FOOTER */}
-      <footer className="border-t border-white/10 bg-carbon px-6 py-14">
-        <div className="mx-auto flex max-w-4xl flex-col items-center gap-8 text-center sm:flex-row sm:items-start sm:justify-between sm:text-left">
-          <div className="flex items-center gap-4">
+      <footer id="contacto" className="scroll-mt-20 border-t border-white/10 bg-noche px-5 py-14">
+        <div className="mx-auto grid max-w-6xl gap-10 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="flex items-start gap-4">
             <Image
               src="/images/logo-nahuel.webp"
-              alt=""
-              width={72}
-              height={72}
-              className="size-[72px] rounded-full ring-1 ring-ambar/60"
+              alt="Nahuel Pizzas, desde 2017"
+              width={96}
+              height={96}
+              className="size-20 rounded-full ring-1 ring-calido/30"
             />
-            <div>
-              <p className="font-script text-2xl text-ambar">Nahuel pizzas</p>
-              <p className="text-sm text-humo">La calidad no se transa · desde 2017</p>
-            </div>
+            <p className="text-sm leading-relaxed text-humo">
+              La calidad no se transa.
+              <br />
+              Pizzería artesanal · Cañete, Chile.
+            </p>
           </div>
-          <address className="space-y-1 text-sm text-crema/80 not-italic">
-            {config?.direccion ? <p>{config.direccion}</p> : null}
-            {config?.horario ? <p>{config.horario}</p> : null}
+
+          <address className="space-y-2 text-sm text-calido/85 not-italic">
+            <p className="text-xs font-bold tracking-[0.25em] text-tomate uppercase">Contacto</p>
+            {config?.direccion ? <p>{config.direccion}</p> : <p>Cañete, Chile</p>}
+            {config?.horario ? <p className="whitespace-pre-line">{config.horario}</p> : null}
             {tel ? (
               <p>
-                <a className="underline-offset-4 hover:text-ambar hover:underline" href={`tel:${tel}`}>
+                <a className="underline-offset-4 hover:underline" href={`tel:${tel}`}>
                   {formatearTelefono(config?.telefono ?? tel)}
-                </a>
-              </p>
-            ) : null}
-            {instagram ? (
-              <p>
-                <a
-                  className="underline-offset-4 hover:text-ambar hover:underline"
-                  href={`https://instagram.com/${instagram}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  @{instagram}
                 </a>
               </p>
             ) : null}
             {config?.email ? (
               <p>
-                <a
-                  className="underline-offset-4 hover:text-ambar hover:underline"
-                  href={`mailto:${config.email}`}
-                >
+                <a className="underline-offset-4 hover:underline" href={`mailto:${config.email}`}>
                   {config.email}
                 </a>
               </p>
             ) : null}
           </address>
+
+          <ul className="space-y-2 text-sm text-calido/85">
+            <li className="text-xs font-bold tracking-[0.25em] text-tomate uppercase">Enlaces</li>
+            <li>
+              <a className="underline-offset-4 hover:underline" href="#carta">
+                Ver la carta
+              </a>
+            </li>
+            {waPedido ? (
+              <li>
+                <a
+                  className="underline-offset-4 hover:underline"
+                  href={waPedido}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  WhatsApp
+                </a>
+              </li>
+            ) : null}
+            {instagram ? (
+              <li>
+                <a
+                  className="underline-offset-4 hover:underline"
+                  href={`https://instagram.com/${instagram}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Instagram @{instagram}
+                </a>
+              </li>
+            ) : null}
+          </ul>
         </div>
       </footer>
 
-      {/* BOTÓN FLOTANTE DE LLAMADA */}
-      {tel ? (
+      {/* WHATSAPP FLOTANTE */}
+      {waPedido ? (
         <a
-          href={`tel:${tel}`}
-          aria-label="Llamar a Nahuel Pizzas"
-          className="fixed right-5 bottom-5 z-50 grid size-14 place-items-center rounded-full bg-gradient-to-br from-ambar to-brasa text-noche shadow-[0_10px_40px_-8px_rgba(232,86,30,.9)] transition hover:scale-110"
+          href={waPedido}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Pedir por WhatsApp"
+          className="fixed right-5 bottom-5 z-40 grid size-14 place-items-center rounded-full bg-wa text-noche shadow-xl shadow-noche/40 transition hover:scale-110 hover:bg-wa-osc"
         >
-          <span aria-hidden className="absolute inset-0 animate-pulso rounded-full bg-ambar/60" />
-          <span className="relative">
-            <IconoTelefono />
-          </span>
+          <IconoChat className="size-7" />
         </a>
       ) : null}
     </>

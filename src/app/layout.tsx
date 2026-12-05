@@ -1,34 +1,40 @@
 import type { Metadata, Viewport } from "next";
-import { Kaushan_Script, Source_Serif_4 } from "next/font/google";
+import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 
-const script = Kaushan_Script({
-  weight: "400",
+const sans = Inter({
   subsets: ["latin"],
-  variable: "--font-kaushan",
+  variable: "--font-inter",
 });
 
-const serif = Source_Serif_4({
-  weight: ["600", "700"],
+const display = Playfair_Display({
+  weight: ["600", "700", "800"],
   subsets: ["latin"],
-  variable: "--font-source-serif",
+  variable: "--font-playfair",
 });
 
 export const metadata: Metadata = {
-  title: "Nahuel Pizzas | Carta",
+  title: "Nahuel Pizzas | Pizzería artesanal en Cañete",
   description:
-    "Carta de Nahuel Pizzas en Cañete: pizzas con masa casera a la piedra, completos, papas fritas y bebidas. La calidad no se transa.",
+    "Pizzas a la piedra con masa casera, salsa pomodoro y mozzarella en Cañete. Revisa la carta de pizzas, completos, papas fritas y bebidas. La calidad no se transa, desde 2017.",
+  openGraph: {
+    title: "Nahuel Pizzas | Pizzería artesanal en Cañete",
+    description:
+      "Pizzas a la piedra, como deben ser. Carta de pizzas, completos, papas y bebidas.",
+    locale: "es_CL",
+    type: "website",
+  },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b0b0c",
+  themeColor: "#171310",
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es" className={`${script.variable} ${serif.variable}`}>
+    <html lang="es" className={`${sans.variable} ${display.variable}`}>
       <body>
         <noscript>
           <style>{`.reveal{opacity:1!important;transform:none!important}`}</style>
