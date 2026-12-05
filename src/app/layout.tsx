@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Playfair_Display } from "next/font/google";
+import { Anton, Inter, Kaushan_Script, Playfair_Display } from "next/font/google";
 import "./globals.css";
 
 const sans = Inter({
@@ -11,6 +11,18 @@ const display = Playfair_Display({
   weight: ["600", "700", "800"],
   subsets: ["latin"],
   variable: "--font-playfair",
+});
+
+const brush = Kaushan_Script({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-brush-src",
+});
+
+const impacto = Anton({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-impacto-src",
 });
 
 export const metadata: Metadata = {
@@ -34,7 +46,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es" className={`${sans.variable} ${display.variable}`}>
+    <html lang="es" className={`${sans.variable} ${display.variable} ${brush.variable} ${impacto.variable}`}>
       <body>
         <noscript>
           <style>{`.reveal{opacity:1!important;transform:none!important}`}</style>

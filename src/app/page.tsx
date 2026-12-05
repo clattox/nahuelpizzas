@@ -339,21 +339,60 @@ export default async function Home() {
           >
             Pizzería 100% Cañetina
           </p>
-          <h1
-            className="animate-fade-up font-display mx-auto mt-4 max-w-3xl text-5xl leading-[1.05] font-bold text-balance text-calido sm:text-6xl lg:text-7xl"
-            style={{ animationDelay: "0.15s" }}
-          >
-            La calidad no se transa.
+          <h1 className="mx-auto mt-6 flex flex-col items-center text-[clamp(2.1rem,12vw,7.25rem)] leading-none">
+            <span className="relative inline-block">
+              {/* Trazos rojos decorativos */}
+              <svg
+                aria-hidden
+                viewBox="0 0 60 60"
+                className="absolute -top-[0.05em] -left-[0.55em] hidden h-[0.62em] w-[0.62em] text-tomate sm:block"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="5"
+                strokeLinecap="round"
+              >
+                <path d="M6 10 L44 26" />
+                <path d="M2 30 L40 38" />
+                <path d="M12 52 L38 48" />
+              </svg>
+              <span className="anim-lettering font-brush block -rotate-2 text-[1.45em] leading-[0.95] text-calido drop-shadow-[0_2px_8px_rgba(23,19,16,0.55)]">
+                La calidad
+              </span>
+            </span>
+            <span className="relative -mt-[0.05em] inline-block -rotate-1">
+              <svg
+                aria-hidden
+                viewBox="0 0 640 140"
+                preserveAspectRatio="none"
+                className="anim-pincelada absolute inset-0 size-full text-mostaza"
+              >
+                <path
+                  fill="currentColor"
+                  d="M6 46 L18 30 L10 22 L40 26 L120 14 L260 20 L420 12 L560 18 L626 8 L614 26 L634 38 L618 52 L630 70 L612 84 L632 100 L600 112 L430 124 L300 118 L150 128 L60 120 L20 126 L30 108 L8 96 L22 80 L4 66 Z"
+                />
+                <g stroke="#c3922f" strokeWidth="3" strokeLinecap="round" opacity="0.45">
+                  <path d="M40 44 H300" />
+                  <path d="M360 36 H600" />
+                  <path d="M24 70 H210" />
+                  <path d="M260 66 H520" />
+                  <path d="M60 96 H380" />
+                  <path d="M430 94 H590" />
+                </g>
+              </svg>
+              <span className="anim-transa transa font-impacto relative block px-[0.7em] py-[0.16em] text-[0.82em] leading-none tracking-wide whitespace-nowrap text-carbon uppercase">
+                No se transa.
+              </span>
+            </span>
           </h1>
           <p
-            className="animate-fade-up mx-auto mt-5 max-w-xl text-base text-balance text-calido/80 sm:text-lg"
-            style={{ animationDelay: "0.3s" }}
+            className="animate-fade-up mx-auto mt-7 max-w-xl text-base text-balance text-calido/90 sm:text-lg"
+            style={{ animationDelay: "1s" }}
           >
             Pizzas a la piedra, hechas en Cañete con masa casera y manos locales.
           </p>
           <div
             className="animate-fade-up mt-8 flex flex-wrap items-center justify-center gap-3"
-            style={{ animationDelay: "0.45s" }}
+            style={{ animationDelay: "1.15s" }}
           >
             <a
               href="#carta"
@@ -375,7 +414,7 @@ export default async function Home() {
 
           <div
             className="animate-fade-up mx-auto mt-10 flex max-w-sm flex-col gap-2 text-[11px] font-bold tracking-[0.3em] text-calido/90 uppercase sm:text-xs"
-            style={{ animationDelay: "0.6s" }}
+            style={{ animationDelay: "1.3s" }}
           >
             {["Desde 2017"].map((t) => (
               <p key={t} className="flex items-center gap-3">
