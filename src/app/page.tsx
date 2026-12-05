@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
 import Image from "next/image";
 import { AgregarFila, AgregarPizza, AgregarSushi, CarritoProvider, type Tamano } from "@/components/Carrito";
 import CartaNav from "@/components/CartaNav";
@@ -249,26 +251,93 @@ function Fila({ item, grupo }: { item: Item; grupo: string }) {
   );
 }
 
+// Fotografías de la sección «Para acompañar»: si el archivo existe en
+// public/images/acompanar/ (completos.webp|jpg, papas.webp|jpg) se usa; si no,
+// la tarjeta muestra un panel de marca en su lugar. No se inventan fotos.
+function fotoAcompanar(nombre: string): string | null {
+  for (const ext of ["webp", "jpg", "jpeg", "png"]) {
+    if (existsSync(path.join(process.cwd(), "public", "images", "acompanar", `${nombre}.${ext}`))) {
+      return `/images/acompanar/${nombre}.${ext}`;
+    }
+  }
+  return null;
+}
+
+function IconoAcompanar({ tipo, className = "size-7" }: { tipo: "completo" | "papas" | "bebida"; className?: string }) {
+  const trazo = { fill: "none", stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round", strokeLinejoin: "round" } as const;
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true" {...trazo}>
+      {tipo === "completo" ? (
+        <>
+          <path d="M3 15a4 4 0 0 1 4-4h10a4 4 0 0 1 0 8H7a4 4 0 0 1-4-4Z" />
+          <path d="M6.5 15c2-1.4 3.4 1.4 5.5 0s3.5 1.4 5.5 0" />
+        </>
+      ) : tipo === "papas" ? (
+        <>
+          <path d="M5 10h14l-1.4 10H6.4L5 10Z" />
+          <path d="M8.5 10V5.5M12 10V3.5M15.5 10V5.5" />
+        </>
+      ) : (
+        <>
+          <path d="M6 8h12l-1.2 12H7.2L6 8Z" />
+          <path d="M5 8h14M12.5 8l1.3-4.5H17" />
+        </>
+      )}
+    </svg>
+  );
+}
+
 function Tarjeta({
   titulo,
   id,
-  emoji,
+  tipo,
+  foto,
   children,
 }: {
   titulo: string;
   id?: string;
-  emoji?: string;
+  tipo: "completo" | "papas";
+  foto?: string | null;
   children: React.ReactNode;
 }) {
   return (
     <section id={id}>
       <Reveal className="h-full">
-        <div className="h-full rounded-2xl border border-noche/10 bg-calido p-6">
-          <h3 className="font-display flex items-center gap-2.5 text-2xl font-bold">
-            {emoji ? <span aria-hidden="true">{emoji}</span> : null}
-            {titulo}
-          </h3>
-          <ul className="mt-2 divide-y divide-noche/10">{children}</ul>
+        <div className="grid h-full overflow-hidden rounded-3xl bg-calido shadow-[0_14px_34px_-22px_rgba(23,19,16,0.45)] ring-1 ring-noche/5 sm:grid-cols-[2fr_3fr] xl:grid-cols-[3fr_7fr]">
+          <div className="relative h-44 sm:h-auto">
+            {foto ? (
+              <Image
+                src={foto}
+                alt=""
+                fill
+                sizes="(min-width: 1024px) 200px, (min-width: 640px) 40vw, 100vw"
+                className="object-cover"
+              />
+            ) : (
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 flex items-center justify-center bg-carbon text-mostaza"
+                style={{
+                  backgroundImage:
+                    "repeating-conic-gradient(rgba(201,48,30,0.38) 0% 25%, transparent 0% 50%)",
+                  backgroundSize: "34px 34px",
+                }}
+              >
+                <span className="flex size-20 items-center justify-center rounded-full bg-carbon/85 ring-1 ring-mostaza/40">
+                  <IconoAcompanar tipo={tipo} className="size-10" />
+                </span>
+              </div>
+            )}
+          </div>
+          <div className="p-6 sm:p-7 xl:p-5 xl:pr-6">
+            <h3 className="font-display flex items-center gap-3 text-3xl font-bold">
+              <span className="text-mostaza-osc">
+                <IconoAcompanar tipo={tipo} />
+              </span>
+              {titulo}
+            </h3>
+            <ul className="mt-3 divide-y divide-noche/10">{children}</ul>
+          </div>
         </div>
       </Reveal>
     </section>
@@ -731,27 +800,59 @@ export default async function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="titulo-acompanar" className="bg-mostaza-claro text-noche">
-        <div className="mx-auto max-w-5xl px-5 pt-20 pb-20 sm:pb-24">
-          <Reveal>
-            <p className="text-xs font-bold tracking-[0.25em] text-tomate-txt uppercase">Para acompañar</p>
-            <h2 id="titulo-acompanar" className="font-display mt-2 text-4xl font-bold text-balance sm:text-5xl">
-              Completos, papas y bebidas
-            </h2>
+      <section aria-labelledby="titulo-acompanar" className="bg-crema text-noche">
+        <div className="mx-auto max-w-6xl px-5 pt-20 pb-20 sm:pb-24">
+          <Reveal className="text-center">
+            <p className="flex items-center justify-center gap-3 text-xs font-bold tracking-[0.25em] text-tomate-txt uppercase">
+              <span aria-hidden="true" className="h-px w-8 bg-tomate-txt/70 sm:w-14" />
+              Para acompañar
+              <span aria-hidden="true" className="h-px w-8 bg-tomate-txt/70 sm:w-14" />
+            </p>
+            <div className="relative mx-auto mt-3 inline-block">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 40 40"
+                className="absolute top-1/2 -left-10 hidden size-9 -translate-y-1/2 text-tomate-txt sm:block"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="3.2"
+                strokeLinecap="round"
+              >
+                <path d="M6 9l11 6M4 20h13M6 31l11-6" />
+              </svg>
+              <h2
+                id="titulo-acompanar"
+                className="font-brush text-5xl leading-[1.05] text-balance sm:text-6xl lg:text-7xl"
+              >
+                Completos, papas y bebidas
+              </h2>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 300 14"
+                preserveAspectRatio="none"
+                className="mx-auto mt-1 h-3 w-3/4 text-mostaza"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="5"
+                strokeLinecap="round"
+              >
+                <path d="M4 9c60-7 140-8 292-3" />
+              </svg>
+            </div>
           </Reveal>
 
           {/* COMPLETOS + PAPAS */}
           {(completos.length > 0 || papas.length > 0) && (
-            <div className="mt-10 grid gap-6 md:grid-cols-2">
+            <div className="mt-12 grid gap-6 xl:grid-cols-2">
               {completos.length > 0 && (
-                <Tarjeta id="completos" titulo="Completos" emoji="🌭">
+                <Tarjeta id="completos" titulo="Completos" tipo="completo" foto={fotoAcompanar("completos")}>
                   {completos.map((i) => (
                     <Fila key={i.slug} item={i} grupo="completos" />
                   ))}
                 </Tarjeta>
               )}
               {papas.length > 0 && (
-                <Tarjeta id="papas" titulo="Papas Fritas" emoji="🍟">
+                <Tarjeta id="papas" titulo="Papas Fritas" tipo="papas" foto={fotoAcompanar("papas")}>
                   {papas.map((i) => (
                     <Fila key={i.slug} item={i} grupo="papas" />
                   ))}
@@ -762,40 +863,42 @@ export default async function Home() {
 
           {/* BEBIDAS */}
           {bebidas.length > 0 && (
-            <section id="bebidas" className="mt-20">
+            <section id="bebidas" className="mt-16 sm:mt-20">
               <Reveal className="mb-6">
-                <h3 className="font-display flex items-center gap-2.5 text-3xl font-bold">
-                  <span aria-hidden="true">🥤</span>
+                <h3 className="font-display flex items-center gap-3 text-4xl font-bold">
+                  <span className="text-mostaza-osc">
+                    <IconoAcompanar tipo="bebida" className="size-9" />
+                  </span>
                   Bebidas
                 </h3>
               </Reveal>
-              <div className="grid gap-6 lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)]">
-                <Reveal className="lg:sticky lg:top-24 lg:self-start">
-                  <div className="relative aspect-[16/10] overflow-hidden rounded-2xl lg:aspect-[4/5]">
-                    <Image
-                      src="/images/cocteleria.webp"
-                      alt="Cóctel de naranja con hielo y cítricos"
-                      fill
-                      sizes="(min-width: 1024px) 340px, 90vw"
-                      className="object-cover object-center"
-                    />
+              <Reveal>
+                <div className="grid overflow-clip rounded-3xl bg-calido shadow-[0_14px_34px_-22px_rgba(23,19,16,0.45)] ring-1 ring-noche/5 lg:grid-cols-[minmax(0,.9fr)_minmax(0,1.4fr)]">
+                  <div className="p-3 sm:p-4">
+                    <div className="relative aspect-[16/10] overflow-hidden rounded-2xl lg:sticky lg:top-28 lg:aspect-[4/5]">
+                      <Image
+                        src="/images/cocteleria.webp"
+                        alt="Cóctel de naranja con hielo y cítricos"
+                        fill
+                        sizes="(min-width: 1024px) 380px, 90vw"
+                        className="object-cover object-center"
+                      />
+                    </div>
                   </div>
-                </Reveal>
-                <div className="grid gap-6">
-                  {categoriasBebida.map((c) => (
-                    <Reveal key={c.valor}>
-                      <div className="rounded-2xl border border-noche/10 bg-calido p-6">
-                        <h4 className="font-display text-xl font-bold">{c.titulo}</h4>
+                  <div className="divide-y divide-noche/10 px-6 pb-6 sm:px-8 sm:pb-8 lg:pt-8">
+                    {categoriasBebida.map((c) => (
+                      <div key={c.valor} className="py-6 first:pt-3 last:pb-0 lg:first:pt-0">
+                        <h4 className="font-display text-2xl font-bold">{c.titulo}</h4>
                         <ul className="mt-2 divide-y divide-noche/10">
                           {c.items.map((i) => (
                             <Fila key={i.slug} item={i} grupo="bebidas" />
                           ))}
                         </ul>
                       </div>
-                    </Reveal>
-                  ))}
+                    ))}
+                  </div>
                 </div>
-              </div>
+              </Reveal>
             </section>
           )}
         </div>
