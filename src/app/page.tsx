@@ -129,13 +129,11 @@ function PizzaCard({
   n,
   grupo,
   tamanos,
-  whatsapp,
 }: {
   item: Item;
   n: number;
   grupo: string;
   tamanos: Tamano[];
-  whatsapp: (m: string) => string;
 }) {
   return (
     <li>
@@ -175,18 +173,6 @@ function PizzaCard({
             <h4 className="font-display text-xl font-bold text-noche">{item.nombre}</h4>
             <p className="mt-2 flex-1 text-[15px] leading-relaxed text-tinta">{item.ingredientes}</p>
             <AgregarPizza id={`${grupo}-${item.slug}`} nombre={item.nombre} tamanos={tamanos} />
-            {whatsapp("") ? (
-              <a
-                href={whatsapp(`Hola, quiero consultar por la pizza ${item.nombre}.`)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold text-tomate-txt transition hover:bg-tomate-txt/5"
-              >
-                <IconoWhatsApp className="size-5 text-[#128a43]" />
-                Consultar por WhatsApp
-                <span aria-hidden>→</span>
-              </a>
-            ) : null}
           </div>
         </article>
       </Reveal>
@@ -198,17 +184,15 @@ function ListaPizzas({
   items,
   grupo,
   tamanos,
-  whatsapp,
 }: {
   items: Item[];
   grupo: string;
   tamanos: Tamano[];
-  whatsapp: (m: string) => string;
 }) {
   return (
     <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((p, i) => (
-        <PizzaCard key={p.slug} item={p} n={i} grupo={grupo} tamanos={tamanos} whatsapp={whatsapp} />
+        <PizzaCard key={p.slug} item={p} n={i} grupo={grupo} tamanos={tamanos} />
       ))}
     </ul>
   );
@@ -565,7 +549,7 @@ export default async function Home() {
                       />
                     </Reveal>
                   )}
-                  <ListaPizzas items={clasicas} grupo="clasicas" tamanos={tamanosClasicas} whatsapp={whatsapp} />
+                  <ListaPizzas items={clasicas} grupo="clasicas" tamanos={tamanosClasicas} />
                 </div>
               )}
 
@@ -586,7 +570,7 @@ export default async function Home() {
                       />
                     </Reveal>
                   )}
-                  <ListaPizzas items={premium} grupo="premium" tamanos={tamanosPremium} whatsapp={whatsapp} />
+                  <ListaPizzas items={premium} grupo="premium" tamanos={tamanosPremium} />
                 </div>
               )}
 
