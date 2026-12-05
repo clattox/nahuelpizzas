@@ -53,10 +53,10 @@ export default function CartaNav({ enlaces }: { enlaces: Enlace[] }) {
                 href={`#${e.id}`}
                 data-id={e.id}
                 aria-current={esActivo ? "true" : undefined}
-                className={`flex min-h-11 items-center rounded-full border px-5 text-sm font-semibold transition-colors ${
+                className={`flex min-h-11 items-center rounded-full border px-5 text-sm font-semibold transition-all duration-200 ${
                   esActivo
-                    ? "border-transparent bg-noche text-calido"
-                    : "border-noche/20 text-noche hover:border-noche/60"
+                    ? "border-transparent bg-noche text-calido shadow-sm"
+                    : "border-noche/20 bg-transparent text-noche hover:border-noche/60 hover:bg-noche/5"
                 }`}
               >
                 {e.texto}

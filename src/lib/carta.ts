@@ -13,6 +13,7 @@ export type Item = {
   ingredientes: string;
   detalle: string;
   categoria: string;
+  foto: string;
 };
 
 type Coleccion =
@@ -51,6 +52,7 @@ async function leer(coleccion: Coleccion): Promise<Item[]> {
         ingredientes: typeof e.ingredientes === "string" ? e.ingredientes : "",
         detalle: typeof e.detalle === "string" ? e.detalle : "",
         categoria: typeof e.categoria === "string" ? e.categoria : "",
+        foto: typeof e.foto === "string" ? e.foto : "",
       };
     })
     .filter((i) => i.activo)

@@ -93,14 +93,22 @@ function TablaTamanos({
 }) {
   return (
     <div
-      className={`rounded-2xl p-5 ${
-        destacada ? "bg-tomate-btn text-calido shadow-lg shadow-tomate/25" : "border border-noche/10 bg-calido"
+      className={`rounded-2xl p-5 sm:p-6 ${
+        destacada
+          ? "bg-tomate-btn text-calido shadow-lg shadow-tomate/20"
+          : "border border-noche/10 bg-calido"
       }`}
     >
-      <p className="text-xs font-bold tracking-[0.2em] uppercase">{titulo}</p>
-      <dl className="mt-4 grid grid-cols-3 gap-2 text-center">
+      <p
+        className={`text-xs font-bold tracking-[0.2em] uppercase ${destacada ? "text-calido" : "text-tomate-txt"}`}
+      >
+        {titulo}
+      </p>
+      <dl
+        className={`mt-4 grid grid-cols-3 divide-x text-center ${destacada ? "divide-calido/25" : "divide-noche/10"}`}
+      >
         {filas.map((f) => (
-          <div key={f.etiqueta}>
+          <div key={f.etiqueta} className="px-1">
             <dt className="text-[11px] tracking-widest uppercase opacity-75">{f.etiqueta}</dt>
             <dd className="font-display mt-1 text-xl font-bold tabular-nums sm:text-2xl">
               {clp.format(f.precio)}
@@ -112,23 +120,52 @@ function TablaTamanos({
   );
 }
 
+// Tarjeta de pizza. Si el producto tiene `foto` (se carga desde Keystatic) se muestra esa fotografía;
+// mientras no exista una foto oficial se muestra el logo, sin usar imágenes genéricas.
 function PizzaCard({ item, n, whatsapp }: { item: Item; n: number; whatsapp: (m: string) => string }) {
   return (
     <li>
-      <Reveal delay={(n % 2) * 90} className="h-full">
-        <article className="flex h-full flex-col rounded-2xl border border-noche/10 bg-calido p-5 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-noche/10">
-          <h4 className="font-display text-xl font-bold text-noche">{item.nombre}</h4>
-          <p className="mt-2 flex-1 text-[15px] leading-relaxed text-tinta">{item.ingredientes}</p>
-          {whatsapp("") ? (
-            <a
-              href={whatsapp(`Hola, quiero consultar por la pizza ${item.nombre}.`)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-2 -mb-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-tomate-txt underline-offset-4 hover:underline"
-            >
-              Consultar por WhatsApp <span aria-hidden>→</span>
-            </a>
-          ) : null}
+      <Reveal delay={(n % 3) * 80} className="h-full">
+        <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-noche/10 bg-calido transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-noche/10">
+          <div className={`relative overflow-hidden bg-noche ${item.foto ? "aspect-[4/3]" : "aspect-[16/6]"}`}>
+            {item.foto ? (
+              <Image
+                src={item.foto}
+                alt={`Pizza ${item.nombre}`}
+                fill
+                sizes="(min-width: 1280px) 320px, (min-width: 640px) 45vw, 92vw"
+                className="object-cover transition duration-500 group-hover:scale-105"
+              />
+            ) : (
+              <div
+                aria-hidden
+                className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-carbon via-noche to-carbon"
+              >
+                <Image
+                  src="/images/logo-nahuel.webp"
+                  alt=""
+                  width={96}
+                  height={96}
+                  className="size-16 rounded-full opacity-80 ring-1 ring-calido/20 sm:size-20"
+                />
+              </div>
+            )}
+          </div>
+          <div className="flex flex-1 flex-col p-5">
+            <h4 className="font-display text-xl font-bold text-noche">{item.nombre}</h4>
+            <p className="mt-2 flex-1 text-[15px] leading-relaxed text-tinta">{item.ingredientes}</p>
+            {whatsapp("") ? (
+              <a
+                href={whatsapp(`Hola, quiero consultar por la pizza ${item.nombre}.`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-noche/15 px-4 text-sm font-semibold text-noche transition hover:border-wa hover:bg-wa"
+              >
+                <IconoChat className="size-4 text-[#128a43] group-hover:text-noche" />
+                Consultar por WhatsApp
+              </a>
+            ) : null}
+          </div>
         </article>
       </Reveal>
     </li>
@@ -143,7 +180,7 @@ function ListaPizzas({
   whatsapp: (m: string) => string;
 }) {
   return (
-    <ul className="grid gap-4 sm:grid-cols-2">
+    <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
       {items.map((p, i) => (
         <PizzaCard key={p.slug} item={p} n={i} whatsapp={whatsapp} />
       ))}
@@ -405,7 +442,7 @@ export default async function Home() {
                   {precios && (
                     <Reveal className="mb-6 grid gap-4 sm:grid-cols-2">
                       <TablaTamanos
-                        titulo="Precio"
+                        titulo="Precios normales"
                         filas={[
                           { etiqueta: "Normal", precio: precios.clasicas_normal ?? 0 },
                           { etiqueta: "Familiar", precio: precios.clasicas_familiar ?? 0 },
@@ -435,7 +472,7 @@ export default async function Home() {
                   {precios && (
                     <Reveal className="mb-6 max-w-md">
                       <TablaTamanos
-                        titulo="Precio"
+                        titulo="Precios"
                         filas={[
                           { etiqueta: "Normal", precio: precios.premium_normal ?? 0 },
                           { etiqueta: "Familiar", precio: precios.premium_familiar ?? 0 },
