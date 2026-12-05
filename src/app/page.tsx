@@ -815,6 +815,50 @@ export default async function Home() {
         </div>
       </section>
 
+      {/* UBICACIÓN */}
+      {config?.direccion ? (
+        <section id="ubicacion" aria-labelledby="titulo-ubicacion" className="scroll-mt-20 bg-noche">
+          <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-20 sm:py-24 lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)] lg:gap-16">
+            <Reveal>
+              <p className="text-xs font-bold tracking-[0.25em] text-tomate-claro uppercase">Dónde estamos</p>
+              <h2 id="titulo-ubicacion" className="font-display mt-3 text-4xl font-bold text-calido sm:text-5xl">
+                Ven a visitarnos
+              </h2>
+              <address className="mt-6 text-lg text-calido/90 not-italic">
+                <p className="flex items-start gap-2">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" className="mt-1 size-5 shrink-0 fill-tomate-claro">
+                    <path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" />
+                  </svg>
+                  <span>{config.direccion}</span>
+                </p>
+                {config.horario ? (
+                  <p className="mt-3 whitespace-pre-line text-base text-humo">{config.horario}</p>
+                ) : null}
+              </address>
+              <a
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${config.direccion}, Chile`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-8 inline-flex min-h-11 items-center rounded-full bg-tomate-btn px-7 py-3 text-base font-bold text-calido transition hover:bg-tomate-osc"
+              >
+                Cómo llegar
+              </a>
+            </Reveal>
+            <Reveal>
+              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/10 sm:aspect-[16/10]">
+                <iframe
+                  title={`Mapa: ${config.direccion}`}
+                  src={`https://www.google.com/maps?q=${encodeURIComponent(`${config.direccion}, Chile`)}&output=embed`}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="absolute inset-0 size-full border-0"
+                />
+              </div>
+            </Reveal>
+          </div>
+        </section>
+      ) : null}
+
       {/* CTA DE PEDIDOS */}
       {waPedido ? (
         <section aria-labelledby="cta-pedido" className="bg-tomate-btn text-calido">
