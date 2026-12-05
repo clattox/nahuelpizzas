@@ -87,6 +87,29 @@ section[id] {
   outline-offset: 3px;
 }
 
+/* Selector Pizzas | Sushi: en escritorio la mitad activa crece y la otra se oscurece */
+@media (min-width: 768px) {
+  .mitad-carta {
+    transition:
+      flex-grow 0.55s cubic-bezier(0.2, 0.7, 0.2, 1),
+      filter 0.55s;
+  }
+  .mitad-carta:hover,
+  .mitad-carta:focus-within {
+    flex-grow: 1.7;
+  }
+  .selector-carta:has(.mitad-carta:hover) .mitad-carta:not(:hover),
+  .selector-carta:has(.mitad-carta:focus-within) .mitad-carta:not(:focus-within) {
+    filter: brightness(0.55);
+  }
+  .mitad-foto {
+    transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .mitad-carta:hover .mitad-foto {
+    transform: scale(1.04);
+  }
+}
+
 /* Slogan del hero: entrada en dos tiempos (letras y luego pincelada) */
 .transa {
   transform: skewX(-9deg);
@@ -117,6 +140,14 @@ section[id] {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+
+  .mitad-carta,
+  .mitad-foto {
+    transition: none !important;
+  }
+  .mitad-carta:hover .mitad-foto {
+    transform: none;
   }
 
   *,

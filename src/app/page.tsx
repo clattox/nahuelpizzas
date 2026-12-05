@@ -3,6 +3,7 @@ import { AgregarFila, AgregarPizza, AgregarSushi, CarritoProvider, type Tamano }
 import CartaNav from "@/components/CartaNav";
 import Navbar from "@/components/Navbar";
 import Reveal from "@/components/Reveal";
+import SelectorCarta from "@/components/SelectorCarta";
 import { getCarta, type Item } from "@/lib/carta";
 
 const clp = new Intl.NumberFormat("es-CL", {
@@ -493,6 +494,9 @@ export default async function Home() {
           ))}
         </ul>
       </section>
+
+      {/* SELECTOR PIZZAS | SUSHI */}
+      <SelectorCarta hayPizzas={hayPizzas} haySushi={sushi.length > 0} />
 
       {/* CARTA */}
       <section id="carta" className="bg-crema text-noche">
