@@ -39,8 +39,8 @@ const CARACTERISTICAS = [
     icono: "M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9Z",
   },
   {
-    titulo: "La calidad no se transa",
-    texto: "Desde 2017",
+    titulo: "Manos locales",
+    texto: "Hechas en Cañete",
     icono: "m12 3 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9Z",
   },
 ];
@@ -337,19 +337,19 @@ export default async function Home() {
             className="animate-fade-up text-xs font-bold tracking-[0.35em] text-tomate-claro uppercase"
             style={{ animationDelay: "0.05s" }}
           >
-            Pizzería artesanal · Cañete
+            Pizzería 100% Cañetina
           </p>
           <h1
             className="animate-fade-up font-display mx-auto mt-4 max-w-3xl text-5xl leading-[1.05] font-bold text-balance text-calido sm:text-6xl lg:text-7xl"
             style={{ animationDelay: "0.15s" }}
           >
-            Pizzas a la piedra, como deben ser.
+            La calidad no se transa.
           </h1>
           <p
-            className="animate-fade-up mx-auto mt-5 max-w-xl text-base text-calido/80 sm:text-lg"
+            className="animate-fade-up mx-auto mt-5 max-w-xl text-base text-balance text-calido/80 sm:text-lg"
             style={{ animationDelay: "0.3s" }}
           >
-            Masa casera, salsa pomodoro y mozzarella de verdadera calidad.
+            Pizzas a la piedra, hechas en Cañete con masa casera y manos locales.
           </p>
           <div
             className="animate-fade-up mt-8 flex flex-wrap items-center justify-center gap-3"
@@ -377,7 +377,7 @@ export default async function Home() {
             className="animate-fade-up mx-auto mt-10 flex max-w-sm flex-col gap-2 text-[11px] font-bold tracking-[0.3em] text-calido/90 uppercase sm:text-xs"
             style={{ animationDelay: "0.6s" }}
           >
-            {["La calidad no se transa", "Desde 2017"].map((t) => (
+            {["Desde 2017"].map((t) => (
               <p key={t} className="flex items-center gap-3">
                 <span aria-hidden className="h-0.5 flex-1 bg-tomate" />
                 {t}
