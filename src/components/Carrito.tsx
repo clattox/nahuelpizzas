@@ -200,7 +200,7 @@ export function CarritoProvider({ telefono, children }: { telefono: string; chil
           type="button"
           onClick={() => setAbierto(true)}
           aria-label={`Ver mi pedido: ${cantidad} ${cantidad === 1 ? "producto" : "productos"}, ${clp.format(subtotal)}`}
-          className="fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[calc(max(1rem,env(safe-area-inset-bottom))+4.25rem)] z-40 grid size-14 place-items-center rounded-full bg-tomate-btn text-calido shadow-lg shadow-noche/40 transition duration-200 hover:scale-105 hover:bg-tomate-osc active:scale-95"
+          className="fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[calc(max(1rem,env(safe-area-inset-bottom))+4.25rem)] z-40 grid size-14 place-items-center rounded-full bg-tomate-btn/85 text-calido shadow-lg shadow-noche/30 backdrop-blur-sm transition duration-200 hover:scale-105 hover:bg-tomate-osc/90 active:scale-95"
         >
           <IconoBolsa />
           <span className="absolute -top-1 -right-1 grid h-6 min-w-6 place-items-center rounded-full bg-calido px-1 text-xs font-bold text-noche tabular-nums ring-2 ring-noche">
