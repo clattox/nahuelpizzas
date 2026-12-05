@@ -28,9 +28,9 @@ const CARACTERISTICAS = [
     icono: "M3 11h18a9 9 0 0 1-18 0Zm4 0a5 5 0 0 1 10 0",
   },
   {
-    titulo: "Horno a la piedra",
-    texto: "Sabor auténtico",
-    icono: "M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9Z",
+    titulo: "Hechas con amor",
+    texto: "Pizzas cañetinas",
+    icono: "M12 20.5s-8-4.9-8-11A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5c0 6.1-8 11-8 11Z",
   },
   {
     titulo: "Manos locales",
@@ -427,7 +427,7 @@ export default async function Home() {
             className="animate-fade-up mx-auto mt-7 max-w-xl text-base text-balance text-calido/90 sm:text-lg"
             style={{ animationDelay: "1s" }}
           >
-            Pizzas a la piedra, hechas en Cañete con masa casera y manos locales.
+            Pizzas cañetinas, con masa casera, productos locales y hechas con amor.
           </p>
           <div
             className="animate-fade-up mt-8 flex flex-wrap items-center justify-center gap-3"

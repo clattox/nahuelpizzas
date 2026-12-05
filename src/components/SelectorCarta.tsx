@@ -68,7 +68,7 @@ export default function SelectorCarta({ hayPizzas, haySushi }: { hayPizzas: bool
         posicion="60% center"
         eyebrow="Carta 01"
         titulo="Pizzas"
-        texto="Pizzas a la piedra, hechas en Cañete con masa casera y manos locales. También completos, papas y bebidas."
+        texto="Pizzas cañetinas, con masa casera, productos locales y hechas con amor. También completos, papas y bebidas."
         boton="Ver carta de pizzas"
       />
       <div aria-hidden className="h-0.5 shrink-0 bg-calido md:h-auto md:w-0.5" />

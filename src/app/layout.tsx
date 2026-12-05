@@ -31,11 +31,11 @@ const impacto = Anton({
 export const metadata: Metadata = {
   title: "Nahuel Pizzas | Pizzería artesanal en Cañete",
   description:
-    "Pizzas a la piedra con masa casera, salsa pomodoro y mozzarella en Cañete. Revisa la carta de pizzas, completos, papas fritas y bebidas. La calidad no se transa, desde 2017.",
+    "Pizzas cañetinas, con masa casera, productos locales y hechas con amor, en Cañete. Revisa la carta de pizzas, completos, papas fritas y bebidas. La calidad no se transa, desde 2017.",
   openGraph: {
     title: "Nahuel Pizzas | Pizzería artesanal en Cañete",
     description:
-      "Pizzas a la piedra, como deben ser. Carta de pizzas, completos, papas y bebidas.",
+      "Pizzas cañetinas, con masa casera y hechas con amor. Carta de pizzas, completos, papas y bebidas.",
     locale: "es_CL",
     type: "website",
   },
