@@ -18,7 +18,7 @@ function ahoraEnChile() {
 }
 
 /** Aviso «Abierto ahora / Cerrado ahora» según el horario, con la hora de Chile. Se calcula en el navegador. */
-export default function EstadoLocal({ tramos }: { tramos: Tramo[] }) {
+export default function EstadoLocal({ tramos, variante = "pildora" }: { tramos: Tramo[]; variante?: "pildora" | "franja" }) {
   const [estado, setEstado] = useState<Estado | null>(null);
 
   useEffect(() => {
@@ -31,17 +31,30 @@ export default function EstadoLocal({ tramos }: { tramos: Tramo[] }) {
     return () => clearInterval(id);
   }, [tramos]);
 
-  if (!estado) return <div className="mt-6 h-8" aria-hidden />;
+  const punto = (
+    <span aria-hidden className={`size-2.5 shrink-0 rounded-full ${estado?.abierto ? "bg-emerald-400" : "bg-humo"}`} />
+  );
+
+  if (variante === "franja")
+    return (
+      <p role="status" className="flex h-8 items-center justify-center gap-2 text-xs font-semibold text-calido">
+        {estado ? (
+          <>
+            {punto}
+            {estado.texto}
+          </>
+        ) : null}
+      </p>
+    );
+
+  if (!estado) return null;
 
   return (
     <p
       role="status"
-      className="mx-auto mt-6 inline-flex min-h-8 items-center gap-2 rounded-full border border-white/20 bg-black/30 px-4 py-1.5 text-sm font-semibold text-calido"
+      className="inline-flex min-h-8 items-center gap-2 rounded-full border border-white/20 bg-black/30 px-4 py-1.5 text-sm font-semibold whitespace-nowrap text-calido"
     >
-      <span
-        aria-hidden
-        className={`size-2.5 rounded-full ${estado.abierto ? "bg-emerald-400" : "bg-humo"}`}
-      />
+      {punto}
       {estado.texto}
     </p>
   );

@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import EstadoLocal from "@/components/EstadoLocal";
+import type { Tramo } from "@/lib/horario";
 
 const ENLACES = [
   { href: "#inicio", texto: "Inicio" },
@@ -10,7 +12,7 @@ const ENLACES = [
   { href: "#contacto", texto: "Contacto" },
 ];
 
-export default function Navbar() {
+export default function Navbar({ tramos = null }: { tramos?: Tramo[] | null }) {
   const [abierto, setAbierto] = useState(false);
   const cerrar = () => setAbierto(false);
 
@@ -53,6 +55,12 @@ export default function Navbar() {
           </ul>
         </nav>
 
+        {tramos ? (
+          <div className="hidden lg:block">
+            <EstadoLocal tramos={tramos} />
+          </div>
+        ) : null}
+
         <button
           type="button"
           onClick={() => setAbierto((v) => !v)}
@@ -70,6 +78,12 @@ export default function Navbar() {
           </svg>
         </button>
       </div>
+
+      {tramos ? (
+        <div className="border-t border-white/[.06] lg:hidden">
+          <EstadoLocal tramos={tramos} variante="franja" />
+        </div>
+      ) : null}
 
       {abierto ? (
         <nav id="menu-movil" aria-label="Menú móvil" className="border-t border-white/10 bg-noche md:hidden">

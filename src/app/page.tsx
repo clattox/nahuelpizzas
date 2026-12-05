@@ -3,7 +3,6 @@ import path from "node:path";
 import Image from "next/image";
 import { AgregarFila, AgregarPizza, AgregarSushi, CarritoProvider, type Tamano } from "@/components/Carrito";
 import CartaNav from "@/components/CartaNav";
-import EstadoLocal from "@/components/EstadoLocal";
 import {
   FilaPie,
   IcBilletes,
@@ -423,7 +422,7 @@ export default async function Home() {
 
   return (
     <CarritoProvider telefono={digitos}>
-      <Navbar />
+      <Navbar tramos={tramosHorario} />
 
       <main>
       {/* HERO */}
@@ -515,13 +514,8 @@ export default async function Home() {
           >
             Pizzas cañetinas, con masa casera, productos locales y hechas con amor.
           </p>
-          {tramosHorario ? (
-            <div className="animate-fade-up" style={{ animationDelay: "1.1s" }}>
-              <EstadoLocal tramos={tramosHorario} />
-            </div>
-          ) : null}
           <div
-            className="animate-fade-up mt-6 flex flex-wrap items-center justify-center gap-3"
+            className="animate-fade-up mt-8 flex flex-wrap items-center justify-center gap-3"
             style={{ animationDelay: "1.15s" }}
           >
             <a
@@ -661,7 +655,7 @@ export default async function Home() {
 
           {/* PIZZAS */}
           {hayPizzas && (
-            <div id="pizzas" className="scroll-mt-20">
+            <div id="pizzas" className="scroll-mt-28 lg:scroll-mt-20">
               {clasicas.length > 0 && (
                 <div>
                   <Reveal>
@@ -999,7 +993,7 @@ export default async function Home() {
 
       {/* UBICACIÓN */}
       {config?.direccion ? (
-        <section id="ubicacion" aria-labelledby="titulo-ubicacion" className="scroll-mt-20 bg-noche">
+        <section id="ubicacion" aria-labelledby="titulo-ubicacion" className="scroll-mt-28 lg:scroll-mt-20 bg-noche">
           <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-20 sm:py-24 lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)] lg:gap-16">
             <Reveal>
               <p className="text-xs font-bold tracking-[0.25em] text-tomate-claro uppercase">Dónde estamos</p>
@@ -1069,7 +1063,7 @@ export default async function Home() {
       </main>
 
       {/* FOOTER */}
-      <footer id="contacto" className="scroll-mt-20 border-t border-white/10 bg-noche px-5 py-14">
+      <footer id="contacto" className="scroll-mt-28 lg:scroll-mt-20 border-t border-white/10 bg-noche px-5 py-14">
         <div className="mx-auto grid max-w-6xl gap-10 sm:grid-cols-2 lg:grid-cols-3">
           <div className="flex items-start gap-4">
             <Image
