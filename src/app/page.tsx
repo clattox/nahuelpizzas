@@ -337,10 +337,20 @@ export default async function Home() {
             texto="Pizzas clásicas y especiales, preparadas con ingredientes de calidad."
           />
 
-          {/* Fotografía editorial con las etiquetas de los ingredientes integradas: se muestra
-              completa (sin recorte), a un ancho mayor que el del contenido, hasta 1200 px. */}
+          {/* Fotografía editorial con las etiquetas de los ingredientes integradas: nunca se recorta.
+              Celular: versión vertical; desde tablet: panorámica de hasta 1200 px. */}
           <Reveal className="mb-10">
-            <div className="relative left-1/2 w-[min(calc(100vw-2.5rem),1200px)] -translate-x-1/2 overflow-hidden rounded-xl sm:rounded-2xl">
+            <div className="overflow-hidden rounded-xl sm:hidden">
+              <Image
+                src={`${IMG}/12-carta-ingredientes-vertical.jpg`}
+                alt="Pizza Margarita desarmada en capas flotantes, con sus ingredientes señalados: aceite de oliva, albahaca fresca, mozzarella, salsa pomodoro y masa casera"
+                width={1122}
+                height={1402}
+                sizes="calc(100vw - 2.5rem)"
+                className="h-auto w-full"
+              />
+            </div>
+            <div className="relative left-1/2 hidden w-[min(calc(100vw-2.5rem),1200px)] -translate-x-1/2 overflow-hidden rounded-2xl sm:block">
               <Image
                 src={`${IMG}/11-carta-ingredientes-capas.jpg`}
                 alt="Pizza Margarita desarmada en capas flotantes, con sus ingredientes señalados: aceite de oliva, albahaca fresca, mozzarella, salsa pomodoro y masa casera"
