@@ -337,16 +337,16 @@ export default async function Home() {
             texto="Pizzas clásicas y especiales, preparadas con ingredientes de calidad."
           />
 
-          {/* La imagen trae sus textos integrados: se muestra completa (sin recorte), a un ancho
-              mayor que el del contenido, hasta 1280 px. */}
+          {/* Fotografía editorial con las etiquetas de los ingredientes integradas: se muestra
+              completa (sin recorte), a un ancho mayor que el del contenido, hasta 1200 px. */}
           <Reveal className="mb-10">
-            <div className="relative left-1/2 w-[min(calc(100vw-2.5rem),1280px)] -translate-x-1/2 overflow-hidden rounded-xl sm:rounded-2xl">
+            <div className="relative left-1/2 w-[min(calc(100vw-2.5rem),1200px)] -translate-x-1/2 overflow-hidden rounded-xl sm:rounded-2xl">
               <Image
-                src={`${IMG}/10-carta-calidad-ingredientes.jpg`}
-                alt="La calidad está en los ingredientes: masa casera, horno a la piedra y la calidad no se transa, desde 2017. Pizza Margarita en capas con albahaca, mozzarella y salsa de tomate"
+                src={`${IMG}/11-carta-ingredientes-capas.jpg`}
+                alt="Pizza Margarita desarmada en capas flotantes, con sus ingredientes señalados: aceite de oliva, albahaca fresca, mozzarella, salsa pomodoro y masa casera"
                 width={1774}
                 height={887}
-                sizes="(min-width: 1320px) 1280px, calc(100vw - 2.5rem)"
+                sizes="(min-width: 1240px) 1200px, calc(100vw - 2.5rem)"
                 className="h-auto w-full"
               />
             </div>
