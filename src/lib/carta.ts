@@ -1,4 +1,5 @@
 import { createReader } from "@keystatic/core/reader";
+import { cacheLife } from "next/cache";
 import keystaticConfig from "../../keystatic.config";
 
 const reader = createReader(process.cwd(), keystaticConfig);
@@ -57,6 +58,8 @@ async function leer(coleccion: Coleccion): Promise<Item[]> {
 }
 
 export async function getCarta() {
+  "use cache";
+  cacheLife("minutes");
   const [clasicas, premium, completos, papas, bebidas, sushi] = await Promise.all([
     leer("pizzasClasicas"),
     leer("pizzasPremium"),
