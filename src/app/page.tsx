@@ -238,9 +238,9 @@ function SushiCard({ item, n, prefijo }: { item: Item; n: number; prefijo: strin
 function Fila({ item, grupo }: { item: Item; grupo: string }) {
   return (
     <li className="flex items-baseline gap-3 py-2.5">
-      <span className="min-w-0">
+      <span className="min-w-0 font-bold">
         {item.nombre}
-        {item.detalle ? <span className="block text-sm text-tinta">{item.detalle}</span> : null}
+        {item.detalle ? <span className="block text-sm font-normal text-tinta">{item.detalle}</span> : null}
       </span>
       <span aria-hidden className="mb-1 min-w-4 flex-1 border-b border-dotted border-noche/25" />
       <span className="font-bold text-tomate-txt tabular-nums">{clp.format(item.precio)}</span>
@@ -252,17 +252,22 @@ function Fila({ item, grupo }: { item: Item; grupo: string }) {
 function Tarjeta({
   titulo,
   id,
+  emoji,
   children,
 }: {
   titulo: string;
   id?: string;
+  emoji?: string;
   children: React.ReactNode;
 }) {
   return (
     <section id={id}>
       <Reveal className="h-full">
         <div className="h-full rounded-2xl border border-noche/10 bg-calido p-6">
-          <h3 className="font-display text-2xl font-bold">{titulo}</h3>
+          <h3 className="font-display flex items-center gap-2.5 text-2xl font-bold">
+            {emoji ? <span aria-hidden="true">{emoji}</span> : null}
+            {titulo}
+          </h3>
           <ul className="mt-2 divide-y divide-noche/10">{children}</ul>
         </div>
       </Reveal>
@@ -726,21 +731,27 @@ export default async function Home() {
         </div>
       </section>
 
-      <section aria-label="Completos, papas y bebidas" className="bg-crema text-noche">
+      <section aria-labelledby="titulo-acompanar" className="bg-mostaza-claro text-noche">
         <div className="mx-auto max-w-5xl px-5 pt-20 pb-20 sm:pb-24">
+          <Reveal>
+            <p className="text-xs font-bold tracking-[0.25em] text-tomate-txt uppercase">Para acompañar</p>
+            <h2 id="titulo-acompanar" className="font-display mt-2 text-4xl font-bold text-balance sm:text-5xl">
+              Completos, papas y bebidas
+            </h2>
+          </Reveal>
 
           {/* COMPLETOS + PAPAS */}
           {(completos.length > 0 || papas.length > 0) && (
-            <div className="mt-20 grid gap-6 md:grid-cols-2">
+            <div className="mt-10 grid gap-6 md:grid-cols-2">
               {completos.length > 0 && (
-                <Tarjeta id="completos" titulo="Completos">
+                <Tarjeta id="completos" titulo="Completos" emoji="🌭">
                   {completos.map((i) => (
                     <Fila key={i.slug} item={i} grupo="completos" />
                   ))}
                 </Tarjeta>
               )}
               {papas.length > 0 && (
-                <Tarjeta id="papas" titulo="Papas Fritas">
+                <Tarjeta id="papas" titulo="Papas Fritas" emoji="🍟">
                   {papas.map((i) => (
                     <Fila key={i.slug} item={i} grupo="papas" />
                   ))}
@@ -753,7 +764,10 @@ export default async function Home() {
           {bebidas.length > 0 && (
             <section id="bebidas" className="mt-20">
               <Reveal className="mb-6">
-                <h3 className="font-display text-3xl font-bold">Bebidas</h3>
+                <h3 className="font-display flex items-center gap-2.5 text-3xl font-bold">
+                  <span aria-hidden="true">🥤</span>
+                  Bebidas
+                </h3>
               </Reveal>
               <div className="grid gap-6 lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)]">
                 <Reveal className="lg:sticky lg:top-24 lg:self-start">
