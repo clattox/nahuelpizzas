@@ -16,6 +16,8 @@
   --color-wa-osc: #1fbd5a;
   --color-mostaza: #d5a441; /* solo botón flotante de contacto; texto #211a16 encima: 7,5:1 */
   --color-mostaza-osc: #c3922f;
+  --color-mostaza-vivo: #e5a51a; /* solo acentos gráficos de «Para acompañar» (no texto) */
+  --color-olivo: #5f7a3a; /* hojas decorativas */
 
   --animate-fade-up: fade-up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }

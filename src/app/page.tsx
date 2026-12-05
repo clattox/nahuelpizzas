@@ -237,15 +237,15 @@ function SushiCard({ item, n, prefijo }: { item: Item; n: number; prefijo: strin
   );
 }
 
-function Fila({ item, grupo }: { item: Item; grupo: string }) {
+function Fila({ item, grupo, compacto = false }: { item: Item; grupo: string; compacto?: boolean }) {
   return (
     <li className="flex items-baseline gap-3 py-2.5">
-      <span className="min-w-0 font-bold">
+      <span className={`min-w-0 font-semibold ${compacto ? "xl:text-[15px]" : ""}`}>
         {item.nombre}
         {item.detalle ? <span className="block text-sm font-normal text-tinta">{item.detalle}</span> : null}
       </span>
-      <span aria-hidden className="mb-1 min-w-4 flex-1 border-b border-dotted border-noche/25" />
-      <span className="font-bold text-tomate-txt tabular-nums">{clp.format(item.precio)}</span>
+      <span aria-hidden className={`mb-1 flex-1 border-b border-dotted border-noche/25 ${compacto ? "min-w-2" : "min-w-4"}`} />
+      <span className="font-bold text-tomate-btn tabular-nums">{clp.format(item.precio)}</span>
       <AgregarFila id={`${grupo}-${item.slug}`} nombre={item.nombre} detalle={item.detalle} precio={item.precio} />
     </li>
   );
@@ -264,23 +264,23 @@ function fotoAcompanar(nombre: string): string | null {
 }
 
 function IconoAcompanar({ tipo, className = "size-7" }: { tipo: "completo" | "papas" | "bebida"; className?: string }) {
-  const trazo = { fill: "none", stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round", strokeLinejoin: "round" } as const;
+  const trazo = { fill: "none", stroke: "currentColor", strokeWidth: 1.9, strokeLinecap: "round", strokeLinejoin: "round" } as const;
   return (
     <svg viewBox="0 0 24 24" className={className} aria-hidden="true" {...trazo}>
       {tipo === "completo" ? (
-        <>
-          <path d="M3 15a4 4 0 0 1 4-4h10a4 4 0 0 1 0 8H7a4 4 0 0 1-4-4Z" />
-          <path d="M6.5 15c2-1.4 3.4 1.4 5.5 0s3.5 1.4 5.5 0" />
-        </>
+        <g transform="rotate(-28 12 12)">
+          <rect x="1.8" y="7.6" width="20.4" height="8.8" rx="4.4" />
+          <path d="M5 12c1.7-1.8 3-1.8 4.7 0s3-1.8 4.7 0 3 1.8 4.6 0" />
+        </g>
       ) : tipo === "papas" ? (
         <>
-          <path d="M5 10h14l-1.4 10H6.4L5 10Z" />
-          <path d="M8.5 10V5.5M12 10V3.5M15.5 10V5.5" />
+          <path d="M4.5 10h15l-1.5 10.2H6L4.5 10Z" />
+          <path d="M8 10V5.2M10.7 10V3.2M13.4 10V4.6M16 10V6" />
         </>
       ) : (
         <>
-          <path d="M6 8h12l-1.2 12H7.2L6 8Z" />
-          <path d="M5 8h14M12.5 8l1.3-4.5H17" />
+          <path d="M6 8.2h12l-1.2 12H7.2L6 8.2Z" />
+          <path d="M4.8 8.2h14.4M12.6 8.2l1.4-5h3.4" />
         </>
       )}
     </svg>
@@ -292,51 +292,43 @@ function Tarjeta({
   id,
   tipo,
   foto,
+  fotoAlt,
   children,
 }: {
   titulo: string;
   id?: string;
   tipo: "completo" | "papas";
   foto?: string | null;
+  fotoAlt: string;
   children: React.ReactNode;
 }) {
   return (
     <section id={id}>
       <Reveal className="h-full">
-        <div className="grid h-full overflow-hidden rounded-3xl bg-calido shadow-[0_14px_34px_-22px_rgba(23,19,16,0.45)] ring-1 ring-noche/5 sm:grid-cols-[2fr_3fr] xl:grid-cols-[3fr_7fr]">
-          <div className="relative h-44 sm:h-auto">
+        <div className="grid h-full overflow-clip rounded-3xl bg-calido shadow-[0_18px_40px_-24px_rgba(120,70,20,0.45)] ring-1 ring-noche/5 sm:grid-cols-[43fr_57fr] xl:grid-cols-[40fr_60fr]">
+          <div className="relative h-56 sm:h-auto sm:min-h-64">
             {foto ? (
               <Image
                 src={foto}
-                alt=""
+                alt={fotoAlt}
                 fill
-                sizes="(min-width: 1024px) 200px, (min-width: 640px) 40vw, 100vw"
-                className="object-cover"
+                sizes="(min-width: 1280px) 270px, (min-width: 640px) 40vw, 100vw"
+                className="object-cover object-center"
               />
             ) : (
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 flex items-center justify-center bg-carbon text-mostaza"
-                style={{
-                  backgroundImage:
-                    "repeating-conic-gradient(rgba(201,48,30,0.38) 0% 25%, transparent 0% 50%)",
-                  backgroundSize: "34px 34px",
-                }}
-              >
-                <span className="flex size-20 items-center justify-center rounded-full bg-carbon/85 ring-1 ring-mostaza/40">
-                  <IconoAcompanar tipo={tipo} className="size-10" />
-                </span>
+              <div aria-hidden="true" className="absolute inset-0 flex items-center justify-center bg-carbon text-mostaza-vivo">
+                <IconoAcompanar tipo={tipo} className="size-14" />
               </div>
             )}
           </div>
-          <div className="p-6 sm:p-7 xl:p-5 xl:pr-6">
+          <div className="p-6 sm:p-7 xl:py-6 xl:pr-5 xl:pl-6">
             <h3 className="font-display flex items-center gap-3 text-3xl font-bold">
-              <span className="text-mostaza-osc">
-                <IconoAcompanar tipo={tipo} />
+              <span className="text-mostaza-vivo">
+                <IconoAcompanar tipo={tipo} className="size-10" />
               </span>
               {titulo}
             </h3>
-            <ul className="mt-3 divide-y divide-noche/10">{children}</ul>
+            <ul className="mt-3 divide-y divide-[#ead9bd]">{children}</ul>
           </div>
         </div>
       </Reveal>
@@ -800,61 +792,94 @@ export default async function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="titulo-acompanar" className="bg-crema text-noche">
-        <div className="mx-auto max-w-6xl px-5 pt-20 pb-20 sm:pb-24">
+      <section aria-labelledby="titulo-acompanar" className="relative overflow-hidden bg-[#fff0d9] text-noche">
+        {/* Decoración: porción de pizza, tomate y hojas (solo pantallas anchas) */}
+        <svg aria-hidden="true" viewBox="0 0 120 120" className="pointer-events-none absolute top-8 right-10 hidden size-28 rotate-[8deg] text-mostaza-vivo/45 xl:block" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M60 14c22 2 40 12 52 26L72 108c-4 6-12 6-15 0L10 40C22 24 40 14 60 14Z" />
+          <path d="M18 46c26-14 62-14 88 0" />
+          <circle cx="58" cy="58" r="7" />
+          <circle cx="78" cy="48" r="5" />
+          <circle cx="66" cy="82" r="5" />
+        </svg>
+        <svg aria-hidden="true" viewBox="0 0 80 80" className="pointer-events-none absolute top-14 left-5 hidden size-16 text-tomate-btn/35 2xl:block" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="38" cy="46" r="24" />
+          <path d="M38 22c-2-8-8-12-14-12 2 6 6 10 14 12Zm0 0c4-6 10-8 16-6-3 5-8 8-16 6Z" />
+        </svg>
+        <svg aria-hidden="true" viewBox="0 0 60 80" className="pointer-events-none absolute top-1/2 right-2 hidden h-20 -translate-y-1/2 text-olivo/40 2xl:block" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M8 70C6 36 22 14 52 8c2 30-12 54-44 62Zm0 0C20 50 32 34 46 20" />
+        </svg>
+        {/* Forma orgánica inferior */}
+        <svg aria-hidden="true" viewBox="0 0 1440 140" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-0 h-24 w-full sm:h-32">
+          <path d="M0 78c90-26 150 14 260-6s170-44 290-20 190 40 310 12 190-48 290-26 190 38 290 8v94H0Z" fill="#f4c04d" opacity=".55" />
+          <path d="M0 104c110-22 170 10 290-4s190-30 320-8 200 28 320 4 210-34 310-12 140 20 200 8v48H0Z" fill="#e5a51a" />
+        </svg>
+
+        <div className="relative z-10 mx-auto max-w-7xl px-5 pt-16 pb-28 sm:pt-20 sm:pb-36">
           <Reveal className="text-center">
-            <p className="flex items-center justify-center gap-3 text-xs font-bold tracking-[0.25em] text-tomate-txt uppercase">
-              <span aria-hidden="true" className="h-px w-8 bg-tomate-txt/70 sm:w-14" />
+            <p className="flex items-center justify-center gap-3 text-sm font-bold tracking-[0.22em] text-tomate-btn uppercase sm:gap-4">
+              <span aria-hidden="true" className="h-px w-10 bg-tomate-btn sm:w-24" />
               Para acompañar
-              <span aria-hidden="true" className="h-px w-8 bg-tomate-txt/70 sm:w-14" />
+              <span aria-hidden="true" className="h-px w-10 bg-tomate-btn sm:w-24" />
             </p>
-            <div className="relative mx-auto mt-3 inline-block">
+            <div className="relative mx-auto mt-2 inline-block">
               <svg
                 aria-hidden="true"
-                viewBox="0 0 40 40"
-                className="absolute top-1/2 -left-10 hidden size-9 -translate-y-1/2 text-tomate-txt sm:block"
+                viewBox="0 0 60 70"
+                className="absolute top-1/2 -left-12 hidden h-16 -translate-y-1/2 text-tomate-btn sm:-left-16 sm:block sm:h-[4.5rem]"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="3.2"
+                strokeWidth="6"
                 strokeLinecap="round"
               >
-                <path d="M6 9l11 6M4 20h13M6 31l11-6" />
+                <path d="M8 14l36 -10M4 36l40 4M10 60l32-14" />
               </svg>
               <h2
                 id="titulo-acompanar"
-                className="font-brush text-5xl leading-[1.05] text-balance sm:text-6xl lg:text-7xl"
+                className="font-brush text-5xl leading-[1.1] text-balance [-webkit-text-stroke:0.008em_currentColor] sm:text-7xl lg:text-[5.25rem]"
               >
                 Completos, papas y bebidas
               </h2>
               <svg
                 aria-hidden="true"
-                viewBox="0 0 300 14"
+                viewBox="0 0 600 40"
                 preserveAspectRatio="none"
-                className="mx-auto mt-1 h-3 w-3/4 text-mostaza"
+                className="absolute -bottom-6 left-[6%] h-8 w-[88%] text-mostaza-vivo"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="5"
                 strokeLinecap="round"
               >
-                <path d="M4 9c60-7 140-8 292-3" />
+                <path d="M6 24c80-14 200-18 330-12 90 4 170 6 250-4" strokeWidth="9" />
+                <path d="M120 33c90-6 190-6 290-1" strokeWidth="6" />
               </svg>
             </div>
           </Reveal>
 
           {/* COMPLETOS + PAPAS */}
           {(completos.length > 0 || papas.length > 0) && (
-            <div className="mt-12 grid gap-6 xl:grid-cols-2">
+            <div className="mt-20 grid gap-6 sm:mt-24 xl:grid-cols-2">
               {completos.length > 0 && (
-                <Tarjeta id="completos" titulo="Completos" tipo="completo" foto={fotoAcompanar("completos")}>
+                <Tarjeta
+                  id="completos"
+                  titulo="Completos"
+                  tipo="completo"
+                  foto={fotoAcompanar("completos")}
+                  fotoAlt="Completo con palta, tomate y mayonesa sobre papel a cuadros"
+                >
                   {completos.map((i) => (
-                    <Fila key={i.slug} item={i} grupo="completos" />
+                    <Fila key={i.slug} item={i} grupo="completos" compacto />
                   ))}
                 </Tarjeta>
               )}
               {papas.length > 0 && (
-                <Tarjeta id="papas" titulo="Papas Fritas" tipo="papas" foto={fotoAcompanar("papas")}>
+                <Tarjeta
+                  id="papas"
+                  titulo="Papas Fritas"
+                  tipo="papas"
+                  foto={fotoAcompanar("papas")}
+                  fotoAlt="Papas fritas en un bol negro sobre papel a cuadros"
+                >
                   {papas.map((i) => (
-                    <Fila key={i.slug} item={i} grupo="papas" />
+                    <Fila key={i.slug} item={i} grupo="papas" compacto />
                   ))}
                 </Tarjeta>
               )}
@@ -863,39 +888,39 @@ export default async function Home() {
 
           {/* BEBIDAS */}
           {bebidas.length > 0 && (
-            <section id="bebidas" className="mt-16 sm:mt-20">
-              <Reveal className="mb-6">
-                <h3 className="font-display flex items-center gap-3 text-4xl font-bold">
-                  <span className="text-mostaza-osc">
-                    <IconoAcompanar tipo="bebida" className="size-9" />
-                  </span>
-                  Bebidas
-                </h3>
-              </Reveal>
+            <section id="bebidas" className="mt-6">
               <Reveal>
-                <div className="grid overflow-clip rounded-3xl bg-calido shadow-[0_14px_34px_-22px_rgba(23,19,16,0.45)] ring-1 ring-noche/5 lg:grid-cols-[minmax(0,.9fr)_minmax(0,1.4fr)]">
-                  <div className="p-3 sm:p-4">
-                    <div className="relative aspect-[16/10] overflow-hidden rounded-2xl lg:sticky lg:top-28 lg:aspect-[4/5]">
+                <div className="grid overflow-clip rounded-3xl bg-calido shadow-[0_18px_40px_-24px_rgba(120,70,20,0.45)] ring-1 ring-noche/5 lg:grid-cols-[48fr_52fr]">
+                  <div className="p-2.5 sm:p-3">
+                    <div className="relative aspect-[16/11] overflow-hidden rounded-[1.25rem] lg:sticky lg:top-28 lg:aspect-auto lg:h-[min(40rem,calc(100vh-8rem))]">
                       <Image
-                        src="/images/cocteleria.webp"
-                        alt="Cóctel de naranja con hielo y cítricos"
+                        src={fotoAcompanar("cocteleria") ?? "/images/cocteleria.webp"}
+                        alt="Cóctel de naranja con hielo, cítricos y menta"
                         fill
-                        sizes="(min-width: 1024px) 380px, 90vw"
+                        sizes="(min-width: 1024px) 600px, 94vw"
                         className="object-cover object-center"
                       />
                     </div>
                   </div>
-                  <div className="divide-y divide-noche/10 px-6 pb-6 sm:px-8 sm:pb-8 lg:pt-8">
-                    {categoriasBebida.map((c) => (
-                      <div key={c.valor} className="py-6 first:pt-3 last:pb-0 lg:first:pt-0">
-                        <h4 className="font-display text-2xl font-bold">{c.titulo}</h4>
-                        <ul className="mt-2 divide-y divide-noche/10">
-                          {c.items.map((i) => (
-                            <Fila key={i.slug} item={i} grupo="bebidas" />
-                          ))}
-                        </ul>
-                      </div>
-                    ))}
+                  <div className="px-6 pt-6 pb-6 sm:px-8 sm:pt-8 sm:pb-8">
+                    <h3 className="font-display flex items-center gap-3 text-3xl font-bold">
+                      <span className="text-mostaza-vivo">
+                        <IconoAcompanar tipo="bebida" className="size-10" />
+                      </span>
+                      Bebidas
+                    </h3>
+                    <div className="mt-3 divide-y divide-[#ead9bd]">
+                      {categoriasBebida.map((c) => (
+                        <div key={c.valor} className="py-5 first:pt-1 last:pb-0">
+                          <h4 className="font-display text-xl font-bold">{c.titulo}</h4>
+                          <ul className="mt-1 divide-y divide-[#ead9bd]">
+                            {c.items.map((i) => (
+                              <Fila key={i.slug} item={i} grupo="bebidas" />
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </Reveal>
