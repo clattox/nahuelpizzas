@@ -42,9 +42,9 @@ export default function CartaNav({ enlaces }: { enlaces: Enlace[] }) {
   return (
     <nav
       aria-label="Categorías de la carta"
-      className="sticky top-16 z-30 -mx-5 mb-10 border-b border-noche/10 bg-crema/90 px-5 backdrop-blur-lg"
+      className="sticky top-16 z-30 border-b border-noche/10 bg-crema/90 backdrop-blur-lg"
     >
-      <ul ref={lista} className="flex gap-2 overflow-x-auto py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <ul ref={lista} className="mx-auto flex max-w-5xl gap-2 px-5 overflow-x-auto py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {enlaces.map((e) => {
           const esActivo = activo === e.id;
           return (

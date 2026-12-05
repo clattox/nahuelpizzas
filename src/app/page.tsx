@@ -329,10 +329,10 @@ export default async function Home() {
 
   const pills = [
     { id: "pizzas", texto: "Pizzas", visible: hayPizzas },
+    { id: "sushi", texto: "Sushi", visible: sushi.length > 0 },
     { id: "completos", texto: "Completos", visible: completos.length > 0 },
     { id: "papas", texto: "Papas", visible: papas.length > 0 },
     { id: "bebidas", texto: "Bebidas", visible: bebidas.length > 0 },
-    { id: "sushi", texto: "Sushi", visible: sushi.length > 0 },
   ].filter((p) => p.visible);
 
   return (
@@ -499,6 +499,7 @@ export default async function Home() {
       <SelectorCarta hayPizzas={hayPizzas} haySushi={sushi.length > 0} />
 
       {/* CARTA */}
+      <div>
       <section id="carta" className="bg-crema text-noche">
         <div className="mx-auto max-w-5xl px-5 pt-20 pb-10 sm:pt-24 sm:pb-12">
           <Encabezado
@@ -560,9 +561,12 @@ export default async function Home() {
           </div>
         </Reveal>
 
-        <div className="mx-auto max-w-5xl px-5 pt-10 pb-20 sm:pb-24">
+      </section>
 
-          <CartaNav enlaces={pills.map(({ id, texto }) => ({ id, texto }))} />
+      <CartaNav enlaces={pills.map(({ id, texto }) => ({ id, texto }))} />
+
+      <section aria-label="Pizzas" className="bg-crema text-noche">
+        <div className="mx-auto max-w-5xl px-5 pt-10 pb-20 sm:pb-24">
 
           {/* PIZZAS */}
           {hayPizzas && (
@@ -631,61 +635,6 @@ export default async function Home() {
             </div>
           )}
 
-          {/* COMPLETOS + PAPAS */}
-          {(completos.length > 0 || papas.length > 0) && (
-            <div className="mt-20 grid gap-6 md:grid-cols-2">
-              {completos.length > 0 && (
-                <Tarjeta id="completos" titulo="Completos">
-                  {completos.map((i) => (
-                    <Fila key={i.slug} item={i} grupo="completos" />
-                  ))}
-                </Tarjeta>
-              )}
-              {papas.length > 0 && (
-                <Tarjeta id="papas" titulo="Papas Fritas">
-                  {papas.map((i) => (
-                    <Fila key={i.slug} item={i} grupo="papas" />
-                  ))}
-                </Tarjeta>
-              )}
-            </div>
-          )}
-
-          {/* BEBIDAS */}
-          {bebidas.length > 0 && (
-            <section id="bebidas" className="mt-20">
-              <Reveal className="mb-6">
-                <h3 className="font-display text-3xl font-bold">Bebidas</h3>
-              </Reveal>
-              <div className="grid gap-6 lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)]">
-                <Reveal className="lg:sticky lg:top-24 lg:self-start">
-                  <div className="relative aspect-[16/10] overflow-hidden rounded-2xl lg:aspect-[4/5]">
-                    <Image
-                      src="/images/cocteleria.webp"
-                      alt="Cóctel de naranja con hielo y cítricos"
-                      fill
-                      sizes="(min-width: 1024px) 340px, 90vw"
-                      className="object-cover object-center"
-                    />
-                  </div>
-                </Reveal>
-                <div className="grid gap-6">
-                  {categoriasBebida.map((c) => (
-                    <Reveal key={c.valor}>
-                      <div className="rounded-2xl border border-noche/10 bg-calido p-6">
-                        <h4 className="font-display text-xl font-bold">{c.titulo}</h4>
-                        <ul className="mt-2 divide-y divide-noche/10">
-                          {c.items.map((i) => (
-                            <Fila key={i.slug} item={i} grupo="bebidas" />
-                          ))}
-                        </ul>
-                      </div>
-                    </Reveal>
-                  ))}
-                </div>
-              </div>
-            </section>
-          )}
         </div>
       </section>
 
@@ -776,6 +725,68 @@ export default async function Home() {
           )}
         </div>
       </section>
+
+      <section aria-label="Completos, papas y bebidas" className="bg-crema text-noche">
+        <div className="mx-auto max-w-5xl px-5 pt-20 pb-20 sm:pb-24">
+
+          {/* COMPLETOS + PAPAS */}
+          {(completos.length > 0 || papas.length > 0) && (
+            <div className="mt-20 grid gap-6 md:grid-cols-2">
+              {completos.length > 0 && (
+                <Tarjeta id="completos" titulo="Completos">
+                  {completos.map((i) => (
+                    <Fila key={i.slug} item={i} grupo="completos" />
+                  ))}
+                </Tarjeta>
+              )}
+              {papas.length > 0 && (
+                <Tarjeta id="papas" titulo="Papas Fritas">
+                  {papas.map((i) => (
+                    <Fila key={i.slug} item={i} grupo="papas" />
+                  ))}
+                </Tarjeta>
+              )}
+            </div>
+          )}
+
+          {/* BEBIDAS */}
+          {bebidas.length > 0 && (
+            <section id="bebidas" className="mt-20">
+              <Reveal className="mb-6">
+                <h3 className="font-display text-3xl font-bold">Bebidas</h3>
+              </Reveal>
+              <div className="grid gap-6 lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)]">
+                <Reveal className="lg:sticky lg:top-24 lg:self-start">
+                  <div className="relative aspect-[16/10] overflow-hidden rounded-2xl lg:aspect-[4/5]">
+                    <Image
+                      src="/images/cocteleria.webp"
+                      alt="Cóctel de naranja con hielo y cítricos"
+                      fill
+                      sizes="(min-width: 1024px) 340px, 90vw"
+                      className="object-cover object-center"
+                    />
+                  </div>
+                </Reveal>
+                <div className="grid gap-6">
+                  {categoriasBebida.map((c) => (
+                    <Reveal key={c.valor}>
+                      <div className="rounded-2xl border border-noche/10 bg-calido p-6">
+                        <h4 className="font-display text-xl font-bold">{c.titulo}</h4>
+                        <ul className="mt-2 divide-y divide-noche/10">
+                          {c.items.map((i) => (
+                            <Fila key={i.slug} item={i} grupo="bebidas" />
+                          ))}
+                        </ul>
+                      </div>
+                    </Reveal>
+                  ))}
+                </div>
+              </div>
+            </section>
+          )}
+        </div>
+      </section>
+      </div>
 
       {/* NOSOTROS */}
       <section id="nosotros" className="bg-carbon">
