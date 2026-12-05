@@ -227,8 +227,23 @@ export default async function Home() {
 
       <main>
       {/* HERO */}
-      <section id="inicio" className="relative bg-noche">
-        <div className="relative z-10 mx-auto max-w-6xl px-5 pt-14 pb-10 text-center sm:pt-20 sm:pb-14 lg:pt-24">
+      <section id="inicio" className="relative isolate min-h-[700px] overflow-hidden bg-noche lg:min-h-[740px]">
+        {/* Fondo: fotografía a todo el hero. Capas oscuras solo arriba (donde va el texto)
+            y un velo suave en el centro para el contraste del título y los botones. */}
+        <div aria-hidden className="absolute inset-0 -z-10">
+          <Image
+            src={`${IMG}/09-hero-pizza-queso.jpg`}
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-[60%_center] sm:object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-noche/90 via-noche/55 via-45% to-transparent to-80%" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_35%,rgba(23,19,16,.55),transparent_60%)]" />
+        </div>
+
+        <div className="relative z-10 mx-auto max-w-6xl px-5 pt-14 pb-56 text-center sm:pt-20 sm:pb-40 lg:pt-24 lg:pb-48">
           <p
             className="animate-fade-up text-xs font-bold tracking-[0.35em] text-tomate-claro uppercase"
             style={{ animationDelay: "0.05s" }}
@@ -283,26 +298,6 @@ export default async function Home() {
           </div>
         </div>
 
-        {/* Panorama de 1672×348: desde tablet se ve completo, sin recortes. Su parte superior,
-            oscura, se difumina hacia el fondo y queda detrás del lema. */}
-        <div
-          className="relative -mt-20 h-72 w-full sm:-mt-[11vw] sm:h-auto sm:aspect-[1672/348]"
-          style={{
-            maskImage:
-              "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.3) 32%, black 68%)",
-            WebkitMaskImage:
-              "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.3) 32%, black 68%)",
-          }}
-        >
-          <Image
-            src={`${IMG}/01-hero-pizza.jpg`}
-            alt="Porción de pizza a la piedra levantada con queso mozzarella derretido frente al horno"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-[68%_40%] sm:object-center"
-          />
-        </div>
       </section>
 
       {/* CARACTERÍSTICAS */}
