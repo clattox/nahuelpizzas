@@ -1,12 +1,15 @@
 import { config, collection, fields, singleton } from '@keystatic/core'
 
 // Modo GitHub: el panel guarda los cambios como commits en el repositorio.
-// Se activa solo cuando Keystatic ya tiene sus variables (KEYSTATIC_SECRET,
-// que se crea al configurar la GitHub App) o con KEYSTATIC_STORAGE=github en
-// tu computador. Si no, queda en modo local (archivos), como hasta ahora, y el
-// sitio sigue desplegando sin problemas.
+// Esta decisión se toma tanto en el servidor como en el navegador (el panel se
+// arma en el navegador), por eso solo se pueden usar variables NEXT_PUBLIC_.
+// Se activa cuando existe NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG (la crea
+// Keystatic al configurar la GitHub App) o con NEXT_PUBLIC_KEYSTATIC_STORAGE=github
+// en tu computador para crear la App la primera vez. Si no, queda en modo local
+// (archivos), como hasta ahora, y el sitio sigue desplegando sin problemas.
 const usarGithub =
-  Boolean(process.env.KEYSTATIC_SECRET) || process.env.KEYSTATIC_STORAGE === 'github'
+  Boolean(process.env.NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG) ||
+  process.env.NEXT_PUBLIC_KEYSTATIC_STORAGE === 'github'
 
 export default config({
   storage: usarGithub
