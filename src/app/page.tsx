@@ -1196,9 +1196,10 @@ export default async function Home() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Pedir por WhatsApp"
-          className="fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 grid size-14 place-items-center rounded-full bg-mostaza text-carbon shadow-lg shadow-noche/40 transition duration-200 hover:scale-105 hover:bg-mostaza-osc hover:shadow-xl active:scale-95"
+          className="fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 grid h-14 min-w-14 place-items-center rounded-full bg-mostaza text-carbon shadow-lg shadow-noche/40 transition duration-200 hover:scale-105 hover:bg-mostaza-osc hover:shadow-xl active:scale-95 lg:flex lg:items-center lg:gap-2.5 lg:px-6"
         >
           <IconoWhatsApp className="size-7" />
+          <span className="hidden text-[15px] font-bold whitespace-nowrap lg:inline">Pide por WhatsApp</span>
         </a>
       ) : null}
     </CarritoProvider>
