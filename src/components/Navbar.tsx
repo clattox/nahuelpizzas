@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import EstadoLocal from "@/components/EstadoLocal";
+import { IcInstagram } from "@/components/IconosPie";
 import type { Tramo } from "@/lib/horario";
 
 const ENLACES = [
@@ -12,7 +13,7 @@ const ENLACES = [
   { href: "#contacto", texto: "Contacto" },
 ];
 
-export default function Navbar({ tramos = null }: { tramos?: Tramo[] | null }) {
+export default function Navbar({ tramos = null, instagram = "" }: { tramos?: Tramo[] | null; instagram?: string }) {
   const [abierto, setAbierto] = useState(false);
   const cerrar = () => setAbierto(false);
 
@@ -34,7 +35,7 @@ export default function Navbar({ tramos = null }: { tramos?: Tramo[] | null }) {
             className="size-11 shrink-0"
           />
           <span className="flex min-w-0 flex-col leading-none">
-            <span className="font-display text-xl font-bold tracking-tight text-calido sm:text-2xl">
+            <span className="font-display text-xl font-bold tracking-tight whitespace-nowrap text-calido sm:text-2xl">
               Nahuel Pizzas
             </span>
             <span className="mt-1 text-[10px] font-medium tracking-[0.2em] whitespace-nowrap text-humo uppercase">
@@ -55,11 +56,24 @@ export default function Navbar({ tramos = null }: { tramos?: Tramo[] | null }) {
           </ul>
         </nav>
 
-        {tramos ? (
-          <div className="hidden lg:block">
-            <EstadoLocal tramos={tramos} />
-          </div>
-        ) : null}
+        <div className="hidden items-center gap-3 md:flex">
+          {tramos ? (
+            <div className="hidden xl:block">
+              <EstadoLocal tramos={tramos} />
+            </div>
+          ) : null}
+          {instagram ? (
+            <a
+              href={instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram de Nahuel Pizzas (se abre en otra pestaña)"
+              className="grid size-10 place-items-center rounded-full border border-white/15 text-calido/85 transition hover:bg-white/10 hover:text-calido"
+            >
+              <IcInstagram />
+            </a>
+          ) : null}
+        </div>
 
         <button
           type="button"
@@ -80,7 +94,7 @@ export default function Navbar({ tramos = null }: { tramos?: Tramo[] | null }) {
       </div>
 
       {tramos ? (
-        <div className="border-t border-white/[.06] lg:hidden">
+        <div className="border-t border-white/[.06] xl:hidden">
           <EstadoLocal tramos={tramos} variante="franja" />
         </div>
       ) : null}
@@ -99,6 +113,21 @@ export default function Navbar({ tramos = null }: { tramos?: Tramo[] | null }) {
                 </a>
               </li>
             ))}
+            {instagram ? (
+              <li>
+                <a
+                  href={instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={cerrar}
+                  aria-label="Instagram de Nahuel Pizzas (se abre en otra pestaña)"
+                  className="flex items-center gap-3 py-3.5 text-lg font-medium"
+                >
+                  <IcInstagram />
+                  Instagram
+                </a>
+              </li>
+            ) : null}
           </ul>
         </nav>
       ) : null}

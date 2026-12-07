@@ -65,7 +65,7 @@ export default function CartaNav({ enlaces }: { enlaces: Enlace[] }) {
   return (
     <nav
       aria-label="Categorías de la carta"
-      className="sticky top-[6.1rem] z-30 lg:top-16 border-b border-noche/10 bg-crema/90 backdrop-blur-lg"
+      className="sticky top-[6.1rem] z-30 xl:top-16 border-b border-noche/10 bg-crema/90 backdrop-blur-lg"
     >
       <ul
         ref={lista}

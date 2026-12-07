@@ -64,8 +64,8 @@ section[id] {
   scroll-margin-top: 8.5rem;
 }
 
-/* Bajo 1024 px el encabezado lleva además la franja de horario (~33 px más): más margen al saltar a una sección */
-@media (max-width: 1023px) {
+/* Bajo 1280 px el encabezado lleva además la franja de horario (~33 px más): más margen al saltar a una sección */
+@media (max-width: 1279px) {
   section[id] {
     scroll-margin-top: 6.5rem;
   }
