@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import Image from "next/image";
 import { AgregarFila, AgregarPizza, AgregarSushi, CarritoProvider, type Tamano } from "@/components/Carrito";
+import BuscadorCarta, { type EntradaBusqueda } from "@/components/BuscadorCarta";
 import CartaNav from "@/components/CartaNav";
 import {
   FilaPie,
@@ -58,6 +59,9 @@ const CARACTERISTICAS = [
 ];
 
 const IMG = "/images/nahuel";
+
+// La imagen de los ingredientes de la carta está oculta por ahora. Poner en true para volver a mostrarla.
+const MOSTRAR_IMAGEN_INGREDIENTES = false;
 
 function formatearTelefono(t: string) {
   const limpio = t.replace(/\s+/g, "");
@@ -412,6 +416,19 @@ export default async function Home() {
   const sushiPromos = sushi.filter((x) => x.categoria === "promos");
   const sushiRolls = sushi.filter((x) => x.categoria === "rolls");
 
+  // Todo lo que se puede pedir, para el buscador. Los ids coinciden con los de las tarjetas de la carta.
+  const entradasBusqueda: EntradaBusqueda[] = [
+    ...clasicas.map((p) => ({ id: `clasicas-${p.slug}`, nombre: p.nombre, texto: p.ingredientes, seccion: "Pizzas clásicas", ancla: "pizzas", tipo: "pizza" as const, tamanos: tamanosClasicas })),
+    ...premium.map((p) => ({ id: `premium-${p.slug}`, nombre: p.nombre, texto: p.ingredientes, seccion: "Pizzas premium", ancla: "pizzas", tipo: "pizza" as const, tamanos: tamanosPremium })),
+    ...sushiPromos.map((x) => ({ id: `sushi-${x.slug}`, nombre: x.nombre, texto: x.ingredientes, detalle: x.detalle, seccion: "Sushi · Promos", ancla: "sushi", tipo: "sushi" as const, precio: x.precio })),
+    ...sushiRolls.map((x) => ({ id: `sushi-${x.slug}`, nombre: `Roll ${x.nombre}`, texto: x.ingredientes, detalle: x.detalle, seccion: "Sushi · Rolls", ancla: "sushi", tipo: "sushi" as const, precio: x.precio })),
+    ...completos.map((x) => ({ id: `completos-${x.slug}`, nombre: x.nombre, texto: "", detalle: x.detalle, seccion: "Completos", ancla: "completos", tipo: "fila" as const, precio: x.precio })),
+    ...papas.map((x) => ({ id: `papas-${x.slug}`, nombre: x.nombre, texto: "", detalle: x.detalle, seccion: "Papas", ancla: "papas", tipo: "fila" as const, precio: x.precio })),
+    ...categoriasBebida.flatMap((c) =>
+      c.items.map((x) => ({ id: `bebidas-${x.slug}`, nombre: x.nombre, texto: "", detalle: x.detalle, seccion: `Bebidas · ${c.titulo}`, ancla: "bebidas", tipo: "fila" as const, precio: x.precio })),
+    ),
+  ];
+
   const pills = [
     { id: "pizzas", texto: "Pizzas", visible: hayPizzas },
     { id: "sushi", texto: "Sushi", visible: sushi.length > 0 },
@@ -592,59 +609,62 @@ export default async function Home() {
             titulo="Nuestra Carta"
             texto="Pizzas clásicas y especiales, preparadas con ingredientes de calidad."
           />
+          <BuscadorCarta entradas={entradasBusqueda} />
 
         </div>
 
         {/* Pieza a todo el ancho, de borde a borde, como el hero y el sushi. La imagen trae sus textos
             integrados, así que no se superpone nada y el encuadre no corta etiquetas.
             Celular: versión vertical. Tablet: 2:1. Escritorio: panorámica ultra ancha. */}
-        <Reveal className="bg-noche">
-          <Image
-            src={`${IMG}/12-carta-ingredientes-vertical.jpg`}
-            alt="Pizza Margarita desarmada en capas flotantes, con sus ingredientes señalados: aceite de oliva, albahaca fresca, mozzarella, salsa pomodoro y masa casera"
-            width={1122}
-            height={1402}
-            sizes="100vw"
-            className="h-auto w-full sm:hidden"
-          />
-          <div className="relative hidden aspect-[2/1] sm:block lg:hidden">
+        {MOSTRAR_IMAGEN_INGREDIENTES && (
+          <Reveal className="bg-noche">
             <Image
-              src={`${IMG}/11-carta-ingredientes-capas.jpg`}
+              src={`${IMG}/12-carta-ingredientes-vertical.jpg`}
               alt="Pizza Margarita desarmada en capas flotantes, con sus ingredientes señalados: aceite de oliva, albahaca fresca, mozzarella, salsa pomodoro y masa casera"
-              fill
+              width={1122}
+              height={1402}
               sizes="100vw"
-              className="object-cover"
+              className="h-auto w-full sm:hidden"
             />
-          </div>
-          {/* Escritorio: altura parecida a la del sushi (máx. 488 px). La imagen tiene sus textos en la
-              zona central, así que en pantallas angostas se recorta solo el fondo de los costados; en
-              pantallas anchas, el mismo fondo (desenfocado) completa los lados de borde a borde. */}
-          <div className="relative hidden h-[min(41.6vw,488px)] overflow-hidden lg:block">
-            <div aria-hidden className="absolute inset-0 flex">
-              <div className="relative w-1/2">
-                <Image src={`${IMG}/14a-borde-izq.jpg`} alt="" fill sizes="50vw" className="object-fill blur-md" />
-              </div>
-              <div className="relative w-1/2">
-                <Image src={`${IMG}/14b-borde-der.jpg`} alt="" fill sizes="50vw" className="object-fill blur-md" />
-              </div>
-            </div>
-            <div
-              className="absolute top-0 left-1/2 aspect-[3/1] h-full -translate-x-1/2"
-              style={{
-                maskImage: "linear-gradient(to right, transparent, black 14%, black 86%, transparent)",
-                WebkitMaskImage: "linear-gradient(to right, transparent, black 14%, black 86%, transparent)",
-              }}
-            >
+            <div className="relative hidden aspect-[2/1] sm:block lg:hidden">
               <Image
-                src={`${IMG}/14-carta-ingredientes-ultra-ancha.jpg`}
+                src={`${IMG}/11-carta-ingredientes-capas.jpg`}
                 alt="Pizza Margarita desarmada en capas flotantes, con sus ingredientes señalados: aceite de oliva, albahaca fresca, mozzarella, salsa pomodoro y masa casera"
                 fill
-                sizes="(min-width: 1464px) 1464px, 125vw"
+                sizes="100vw"
                 className="object-cover"
               />
             </div>
-          </div>
-        </Reveal>
+            {/* Escritorio: altura parecida a la del sushi (máx. 488 px). La imagen tiene sus textos en la
+                zona central, así que en pantallas angostas se recorta solo el fondo de los costados; en
+                pantallas anchas, el mismo fondo (desenfocado) completa los lados de borde a borde. */}
+            <div className="relative hidden h-[min(41.6vw,488px)] overflow-hidden lg:block">
+              <div aria-hidden className="absolute inset-0 flex">
+                <div className="relative w-1/2">
+                  <Image src={`${IMG}/14a-borde-izq.jpg`} alt="" fill sizes="50vw" className="object-fill blur-md" />
+                </div>
+                <div className="relative w-1/2">
+                  <Image src={`${IMG}/14b-borde-der.jpg`} alt="" fill sizes="50vw" className="object-fill blur-md" />
+                </div>
+              </div>
+              <div
+                className="absolute top-0 left-1/2 aspect-[3/1] h-full -translate-x-1/2"
+                style={{
+                  maskImage: "linear-gradient(to right, transparent, black 14%, black 86%, transparent)",
+                  WebkitMaskImage: "linear-gradient(to right, transparent, black 14%, black 86%, transparent)",
+                }}
+              >
+                <Image
+                  src={`${IMG}/14-carta-ingredientes-ultra-ancha.jpg`}
+                  alt="Pizza Margarita desarmada en capas flotantes, con sus ingredientes señalados: aceite de oliva, albahaca fresca, mozzarella, salsa pomodoro y masa casera"
+                  fill
+                  sizes="(min-width: 1464px) 1464px, 125vw"
+                  className="object-cover"
+                />
+              </div>
+            </div>
+          </Reveal>
+        )}
 
       </section>
 
